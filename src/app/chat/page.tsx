@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import { ChatRoom } from "@/components/chat/chat-room";
+
+export const metadata: Metadata = {
+  title: "Level1 Bird House | HIYOKO先生の日本語会話教室",
+  description: "HIYOKO先生と日本語でお話ししましょう。",
+};
+
+export default function ChatPage() {
+  return <ChatRoom />;
+}

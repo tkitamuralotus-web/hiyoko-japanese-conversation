@@ -1,0 +1,2830 @@
+{
+  "level": 1,
+  "world": "Bird House",
+  "sourceFile": "みんなの日本語 第1～10課.xlsx",
+  "lessons": [
+    {
+      "lesson": 1,
+      "title": "第1課",
+      "vocabulary": [
+        {
+          "word": "わたし",
+          "notation": "私",
+          "sourceRow": 2
+        },
+        {
+          "word": "あなた",
+          "sourceRow": 3
+        },
+        {
+          "word": "あのひと",
+          "notation": "あの人",
+          "sourceRow": 4
+        },
+        {
+          "word": "あのかた",
+          "notation": "あの方",
+          "sourceRow": 5
+        },
+        {
+          "word": "～さん",
+          "sourceRow": 6
+        },
+        {
+          "word": "～ちゃん",
+          "sourceRow": 7
+        },
+        {
+          "word": "～じん",
+          "notation": "日本人、ベトナム人",
+          "sourceRow": 8
+        },
+        {
+          "word": "せんせい",
+          "notation": "先生",
+          "sourceRow": 9
+        },
+        {
+          "word": "きょうし",
+          "notation": "教師",
+          "sourceRow": 10
+        },
+        {
+          "word": "がくせい",
+          "notation": "学生",
+          "sourceRow": 11
+        },
+        {
+          "word": "かいしゃいん",
+          "notation": "会社員",
+          "sourceRow": 12
+        },
+        {
+          "word": "しゃいん",
+          "notation": "社員",
+          "sourceRow": 13
+        },
+        {
+          "word": "ぎんこういん",
+          "notation": "銀行員",
+          "sourceRow": 14
+        },
+        {
+          "word": "いしゃ",
+          "notation": "医者",
+          "sourceRow": 15
+        },
+        {
+          "word": "けんきゅうしゃ",
+          "notation": "研究者",
+          "sourceRow": 16
+        },
+        {
+          "word": "だいがく",
+          "notation": "大学",
+          "sourceRow": 17
+        },
+        {
+          "word": "びょういん",
+          "notation": "病院",
+          "sourceRow": 18
+        },
+        {
+          "word": "だれ（どなた）",
+          "sourceRow": 19
+        },
+        {
+          "word": "～さい",
+          "notation": "～歳",
+          "sourceRow": 20
+        },
+        {
+          "word": "はたち",
+          "notation": "二十歳",
+          "sourceRow": 21
+        },
+        {
+          "word": "なんさい",
+          "notation": "何歳",
+          "sourceRow": 22
+        },
+        {
+          "word": "おいくつ",
+          "sourceRow": 23
+        },
+        {
+          "word": "はい",
+          "sourceRow": 24
+        },
+        {
+          "word": "いいえ",
+          "sourceRow": 25
+        },
+        {
+          "word": "はじめまして",
+          "notation": "初めまして",
+          "sourceRow": 26
+        },
+        {
+          "word": "～からきました",
+          "notation": "ベトナムから来ました",
+          "sourceRow": 27
+        },
+        {
+          "word": "どうぞよろしく\nおねがいします",
+          "sourceRow": 28
+        },
+        {
+          "word": "しつれいですが",
+          "notation": "失礼ですが",
+          "sourceRow": 29
+        },
+        {
+          "word": "おなまえは？",
+          "notation": "（お）名前は？",
+          "sourceRow": 30
+        },
+        {
+          "word": "こちらは～さんです",
+          "sourceRow": 31
+        },
+        {
+          "word": "アメリカ",
+          "notation": "America",
+          "sourceRow": 32
+        },
+        {
+          "word": "イギリス",
+          "notation": "England",
+          "sourceRow": 33
+        },
+        {
+          "word": "インド",
+          "notation": "India",
+          "sourceRow": 34
+        },
+        {
+          "word": "インドネシア",
+          "notation": "Indonesia",
+          "sourceRow": 35
+        },
+        {
+          "word": "かんこく",
+          "notation": "韓国",
+          "sourceRow": 36
+        },
+        {
+          "word": "タイ",
+          "notation": "Thailand",
+          "sourceRow": 37
+        },
+        {
+          "word": "ちゅうごく",
+          "notation": "中国",
+          "sourceRow": 38
+        },
+        {
+          "word": "ドイツ",
+          "notation": "Germany",
+          "sourceRow": 39
+        },
+        {
+          "word": "にほん",
+          "notation": "日本",
+          "sourceRow": 40
+        },
+        {
+          "word": "ブラジル",
+          "notation": "Brazil",
+          "sourceRow": 41
+        },
+        {
+          "word": "アイエムシー（IMC）",
+          "sourceRow": 42
+        },
+        {
+          "word": "パワーでんき",
+          "notation": "パワー電気",
+          "sourceRow": 43
+        },
+        {
+          "word": "ブラジルエアー",
+          "sourceRow": 44
+        },
+        {
+          "word": "AKC",
+          "notation": "エーケーシー",
+          "sourceRow": 45
+        },
+        {
+          "word": "こうべびょういん",
+          "notation": "神戸病院",
+          "sourceRow": 46
+        },
+        {
+          "word": "さくらだいがく",
+          "notation": "さくら大学",
+          "sourceRow": 47
+        }
+      ]
+    },
+    {
+      "lesson": 2,
+      "title": "第2課",
+      "vocabulary": [
+        {
+          "word": "これ",
+          "sourceRow": 49
+        },
+        {
+          "word": "それ",
+          "sourceRow": 50
+        },
+        {
+          "word": "あれ",
+          "sourceRow": 51
+        },
+        {
+          "word": "このN",
+          "sourceRow": 52
+        },
+        {
+          "word": "そのN",
+          "sourceRow": 53
+        },
+        {
+          "word": "あのN",
+          "sourceRow": 54
+        },
+        {
+          "word": "ほん",
+          "notation": "本",
+          "sourceRow": 55
+        },
+        {
+          "word": "じしょ",
+          "notation": "辞書",
+          "sourceRow": 56
+        },
+        {
+          "word": "ざっし",
+          "notation": "雑誌",
+          "sourceRow": 57
+        },
+        {
+          "word": "しんぶん",
+          "notation": "新聞",
+          "sourceRow": 58
+        },
+        {
+          "word": "ノート",
+          "notation": "notebook",
+          "sourceRow": 59
+        },
+        {
+          "word": "てちょう",
+          "notation": "手帳",
+          "sourceRow": 60
+        },
+        {
+          "word": "めいし",
+          "notation": "名刺",
+          "sourceRow": 61
+        },
+        {
+          "word": "カード",
+          "notation": "card",
+          "sourceRow": 62
+        },
+        {
+          "word": "えんぴつ",
+          "notation": "鉛筆",
+          "sourceRow": 63
+        },
+        {
+          "word": "ボールペン",
+          "notation": "ball-point pen",
+          "sourceRow": 64
+        },
+        {
+          "word": "シャープペンシル",
+          "notation": "sharp　pencil",
+          "sourceRow": 65
+        },
+        {
+          "word": "かぎ",
+          "notation": "鍵",
+          "sourceRow": 66
+        },
+        {
+          "word": "とけい",
+          "notation": "時計",
+          "sourceRow": 67
+        },
+        {
+          "word": "かさ",
+          "notation": "傘",
+          "sourceRow": 68
+        },
+        {
+          "word": "かばん",
+          "notation": "鞄",
+          "sourceRow": 69
+        },
+        {
+          "word": "CD  　シーディー",
+          "notation": "シーディー",
+          "sourceRow": 70
+        },
+        {
+          "word": "テレビ",
+          "notation": "television",
+          "sourceRow": 71
+        },
+        {
+          "word": "ラジオ",
+          "notation": "radio",
+          "sourceRow": 72
+        },
+        {
+          "word": "カメラ",
+          "notation": "camera",
+          "sourceRow": 73
+        },
+        {
+          "word": "コンピューター",
+          "notation": "computer",
+          "sourceRow": 74
+        },
+        {
+          "word": "くるま",
+          "notation": "車、　自動車",
+          "sourceRow": 75
+        },
+        {
+          "word": "つくえ",
+          "notation": "机",
+          "sourceRow": 76
+        },
+        {
+          "word": "いす",
+          "notation": "椅子",
+          "sourceRow": 77
+        },
+        {
+          "word": "チョコレート",
+          "notation": "chocolate",
+          "sourceRow": 78
+        },
+        {
+          "word": "コーヒー",
+          "notation": "coffee",
+          "sourceRow": 79
+        },
+        {
+          "word": "おみやげ",
+          "notation": "（お）土産",
+          "sourceRow": 80
+        },
+        {
+          "word": "えいご",
+          "notation": "英語",
+          "sourceRow": 81
+        },
+        {
+          "word": "にほんご",
+          "notation": "日本語",
+          "sourceRow": 82
+        },
+        {
+          "word": "～ご",
+          "notation": "ベトナム語、フランス語",
+          "sourceRow": 83
+        },
+        {
+          "word": "そう",
+          "notation": "Ｎ ですか。はい、そうです",
+          "sourceRow": 84
+        },
+        {
+          "word": "あのう",
+          "sourceRow": 85
+        },
+        {
+          "word": "えっ",
+          "sourceRow": 86
+        },
+        {
+          "word": "どうぞ",
+          "sourceRow": 87
+        },
+        {
+          "word": "どうもありがとう\nございます",
+          "sourceRow": 88
+        },
+        {
+          "word": "そうですか",
+          "sourceRow": 89
+        },
+        {
+          "word": "ちがいます",
+          "notation": "違います、違う",
+          "sourceRow": 90
+        },
+        {
+          "word": "あ",
+          "sourceRow": 91
+        },
+        {
+          "word": "これから\nおせわになります",
+          "notation": "お世話になります",
+          "sourceRow": 92
+        },
+        {
+          "word": "こちらこそ(どうぞ)\nよろしくおねがいします",
+          "sourceRow": 93
+        }
+      ]
+    },
+    {
+      "lesson": 3,
+      "title": "第3課",
+      "vocabulary": [
+        {
+          "word": "ここ",
+          "sourceRow": 95
+        },
+        {
+          "word": "そこ",
+          "sourceRow": 96
+        },
+        {
+          "word": "あそこ",
+          "sourceRow": 97
+        },
+        {
+          "word": "どこ",
+          "sourceRow": 98
+        },
+        {
+          "word": "こちら",
+          "sourceRow": 99
+        },
+        {
+          "word": "そちら",
+          "sourceRow": 100
+        },
+        {
+          "word": "あちら",
+          "sourceRow": 101
+        },
+        {
+          "word": "どちら",
+          "sourceRow": 102
+        },
+        {
+          "word": "きょうしつ",
+          "notation": "教室",
+          "sourceRow": 103
+        },
+        {
+          "word": "しょくどう",
+          "notation": "食堂",
+          "sourceRow": 104
+        },
+        {
+          "word": "じむしょ",
+          "notation": "事務所",
+          "sourceRow": 105
+        },
+        {
+          "word": "かいぎしつ",
+          "notation": "会議室",
+          "sourceRow": 106
+        },
+        {
+          "word": "うけつけ",
+          "notation": "受付",
+          "sourceRow": 107
+        },
+        {
+          "word": "ロビー",
+          "notation": "lobby",
+          "sourceRow": 108
+        },
+        {
+          "word": "へや",
+          "notation": "部屋",
+          "sourceRow": 109
+        },
+        {
+          "word": "トイレ",
+          "notation": "toilet",
+          "sourceRow": 110
+        },
+        {
+          "word": "おてあらい",
+          "notation": "お手洗い",
+          "sourceRow": 111
+        },
+        {
+          "word": "かいだん",
+          "notation": "階段",
+          "sourceRow": 112
+        },
+        {
+          "word": "エレベーター",
+          "notation": "elevator",
+          "sourceRow": 113
+        },
+        {
+          "word": "エスカレーター",
+          "notation": "escalator",
+          "sourceRow": 114
+        },
+        {
+          "word": "じどうはんばいき",
+          "notation": "自動販売機",
+          "sourceRow": 115
+        },
+        {
+          "word": "でんわ",
+          "notation": "電話",
+          "sourceRow": 116
+        },
+        {
+          "word": "（お）くに",
+          "notation": "（お）国",
+          "sourceRow": 117
+        },
+        {
+          "word": "かいしゃ",
+          "notation": "会社",
+          "sourceRow": 118
+        },
+        {
+          "word": "うち",
+          "sourceRow": 119
+        },
+        {
+          "word": "くつ",
+          "notation": "靴",
+          "sourceRow": 120
+        },
+        {
+          "word": "ネクタイ",
+          "notation": "necktie",
+          "sourceRow": 121
+        },
+        {
+          "word": "ワイン",
+          "notation": "wine",
+          "sourceRow": 122
+        },
+        {
+          "word": "ちか",
+          "notation": "地下",
+          "sourceRow": 123
+        },
+        {
+          "word": "～かい、がい",
+          "notation": "１階、２階、３階",
+          "sourceRow": 124
+        },
+        {
+          "word": "なんがい",
+          "notation": "何階",
+          "sourceRow": 125
+        },
+        {
+          "word": "～えん",
+          "notation": "～円",
+          "sourceRow": 126
+        },
+        {
+          "word": "いくら",
+          "sourceRow": 127
+        },
+        {
+          "word": "ひゃく",
+          "notation": "１００　(百）",
+          "sourceRow": 128
+        },
+        {
+          "word": "せん",
+          "notation": "１０００　(千）",
+          "sourceRow": 129
+        },
+        {
+          "word": "まん",
+          "notation": "１００００　(万）",
+          "sourceRow": 130
+        },
+        {
+          "word": "すみません",
+          "sourceRow": 131
+        },
+        {
+          "word": "どうも",
+          "notation": "どうも ありがとう",
+          "sourceRow": 132
+        },
+        {
+          "word": "いらっしゃいませ",
+          "sourceRow": 133
+        },
+        {
+          "word": "みせてください",
+          "notation": "見せてください",
+          "sourceRow": 134
+        },
+        {
+          "word": "じゃ",
+          "sourceRow": 135
+        },
+        {
+          "word": "ください",
+          "notation": "N をください",
+          "sourceRow": 136
+        },
+        {
+          "word": "イタリア",
+          "notation": "Italy",
+          "sourceRow": 137
+        },
+        {
+          "word": "スイス",
+          "notation": "Switzerland",
+          "sourceRow": 138
+        },
+        {
+          "word": "フランス",
+          "notation": "France",
+          "sourceRow": 139
+        },
+        {
+          "word": "ジャカルタ",
+          "notation": "Jakarta",
+          "sourceRow": 140
+        },
+        {
+          "word": "バンコク",
+          "notation": "Bangkok",
+          "sourceRow": 141
+        },
+        {
+          "word": "ベルリン",
+          "notation": "Berlin",
+          "sourceRow": 142
+        },
+        {
+          "word": "しんおおさか",
+          "notation": "新大阪",
+          "sourceRow": 143
+        },
+        {
+          "word": "おくじょう",
+          "notation": "屋上",
+          "sourceRow": 144
+        },
+        {
+          "word": "ゆうえんち",
+          "notation": "遊園地",
+          "sourceRow": 145
+        },
+        {
+          "word": "ぶんぼうぐ",
+          "notation": "文房具",
+          "sourceRow": 146
+        },
+        {
+          "word": "りょこうようひん",
+          "notation": "旅行用品",
+          "sourceRow": 147
+        },
+        {
+          "word": "かぐ",
+          "notation": "家具",
+          "sourceRow": 148
+        },
+        {
+          "word": "アクセサリー",
+          "notation": "accessory",
+          "sourceRow": 149
+        }
+      ]
+    },
+    {
+      "lesson": 4,
+      "title": "第4課",
+      "vocabulary": [
+        {
+          "word": "おきます",
+          "notation": "起きます、起きる",
+          "sourceRow": 151
+        },
+        {
+          "word": "ねます",
+          "notation": "寝ます、寝る",
+          "sourceRow": 152
+        },
+        {
+          "word": "はたらきます",
+          "notation": "働きます、働く",
+          "sourceRow": 153
+        },
+        {
+          "word": "やすみます",
+          "notation": "休みます、休む",
+          "sourceRow": 154
+        },
+        {
+          "word": "べんきょうします",
+          "notation": "勉強します、勉強する",
+          "sourceRow": 155
+        },
+        {
+          "word": "おわります",
+          "notation": "終わります、終わる",
+          "sourceRow": 156
+        },
+        {
+          "word": "デパート",
+          "sourceRow": 157
+        },
+        {
+          "word": "ぎんこう",
+          "notation": "銀行",
+          "sourceRow": 158
+        },
+        {
+          "word": "ゆうびんきょく",
+          "notation": "郵便局",
+          "sourceRow": 159
+        },
+        {
+          "word": "としょかん",
+          "notation": "図書館",
+          "sourceRow": 160
+        },
+        {
+          "word": "びじゅつかん",
+          "notation": "美術館",
+          "sourceRow": 161
+        },
+        {
+          "word": "いま",
+          "notation": "今",
+          "sourceRow": 162
+        },
+        {
+          "word": "～じ～ふん（ぷん）",
+          "notation": "～時～分　５分　10分",
+          "sourceRow": 163
+        },
+        {
+          "word": "～じ　はん",
+          "notation": "～時半",
+          "sourceRow": 164
+        },
+        {
+          "word": "なんじ",
+          "notation": "何時",
+          "sourceRow": 165
+        },
+        {
+          "word": "なんぷん",
+          "notation": "何分",
+          "sourceRow": 166
+        },
+        {
+          "word": "ごぜん",
+          "notation": "午前",
+          "sourceRow": 167
+        },
+        {
+          "word": "ごご",
+          "notation": "午後",
+          "sourceRow": 168
+        },
+        {
+          "word": "あさ",
+          "notation": "朝",
+          "sourceRow": 169
+        },
+        {
+          "word": "ひる",
+          "notation": "昼",
+          "sourceRow": 170
+        },
+        {
+          "word": "ばん（よる）",
+          "notation": "晩　(夜)",
+          "sourceRow": 171
+        },
+        {
+          "word": "おととい",
+          "notation": "（一昨日）",
+          "sourceRow": 172
+        },
+        {
+          "word": "きのう　　きのう",
+          "notation": "（昨日）",
+          "sourceRow": 173
+        },
+        {
+          "word": "きょう",
+          "notation": "（今日）",
+          "sourceRow": 174
+        },
+        {
+          "word": "あした",
+          "notation": "（明日）",
+          "sourceRow": 175
+        },
+        {
+          "word": "あさって",
+          "notation": "（明後日）",
+          "sourceRow": 176
+        },
+        {
+          "word": "けさ",
+          "notation": "（今朝）",
+          "sourceRow": 177
+        },
+        {
+          "word": "こんばん",
+          "notation": "（今晩）",
+          "sourceRow": 178
+        },
+        {
+          "word": "やすみ",
+          "notation": "休み",
+          "sourceRow": 179
+        },
+        {
+          "word": "ひるやすみ",
+          "notation": "昼休み",
+          "sourceRow": 180
+        },
+        {
+          "word": "しけん",
+          "notation": "試験　(＝テスト)",
+          "sourceRow": 181
+        },
+        {
+          "word": "かいぎ",
+          "notation": "会議",
+          "sourceRow": 182
+        },
+        {
+          "word": "えいが",
+          "notation": "映画",
+          "sourceRow": 183
+        },
+        {
+          "word": "まいあさ",
+          "notation": "毎朝",
+          "sourceRow": 184
+        },
+        {
+          "word": "まいばん",
+          "notation": "毎晩",
+          "sourceRow": 185
+        },
+        {
+          "word": "まいにち",
+          "notation": "毎日",
+          "sourceRow": 186
+        },
+        {
+          "word": "げつようび",
+          "notation": "月曜日",
+          "sourceRow": 187
+        },
+        {
+          "word": "かようび",
+          "notation": "火曜日",
+          "sourceRow": 188
+        },
+        {
+          "word": "すいようび",
+          "notation": "水曜日",
+          "sourceRow": 189
+        },
+        {
+          "word": "もくようび",
+          "notation": "木曜日",
+          "sourceRow": 190
+        },
+        {
+          "word": "きんようび",
+          "notation": "金曜日",
+          "sourceRow": 191
+        },
+        {
+          "word": "どようび",
+          "notation": "土曜日",
+          "sourceRow": 192
+        },
+        {
+          "word": "にちようび",
+          "notation": "日曜日",
+          "sourceRow": 193
+        },
+        {
+          "word": "なんようび",
+          "notation": "何曜日",
+          "sourceRow": 194
+        },
+        {
+          "word": "～から",
+          "sourceRow": 195
+        },
+        {
+          "word": "～まで",
+          "sourceRow": 196
+        },
+        {
+          "word": "～と～",
+          "notation": "NとN",
+          "sourceRow": 197
+        },
+        {
+          "word": "たいへんですね",
+          "notation": "大変ですね",
+          "sourceRow": 198
+        },
+        {
+          "word": "ばんごう",
+          "notation": "番号",
+          "sourceRow": 199
+        },
+        {
+          "word": "でんわばんごう",
+          "notation": "電話番号",
+          "sourceRow": 200
+        },
+        {
+          "word": "なんばん",
+          "notation": "何番",
+          "sourceRow": 201
+        },
+        {
+          "word": "そちら",
+          "sourceRow": 202
+        },
+        {
+          "word": "ニューヨーク",
+          "notation": "New York",
+          "sourceRow": 203
+        },
+        {
+          "word": "ペキン",
+          "notation": "北京　Beijing　（中国）",
+          "sourceRow": 204
+        },
+        {
+          "word": "ロスアンゼルス",
+          "notation": "Los Angeles　（アメリカ）",
+          "sourceRow": 205
+        },
+        {
+          "word": "ロンドン",
+          "notation": "London　（イギリス）",
+          "sourceRow": 206
+        },
+        {
+          "word": "あすか",
+          "sourceRow": 207
+        },
+        {
+          "word": "アップル ぎんこう",
+          "notation": "apple　銀行",
+          "sourceRow": 208
+        },
+        {
+          "word": "みどり としょかん",
+          "notation": "みどり図書館",
+          "sourceRow": 209
+        },
+        {
+          "word": "やまと びじゅつかん",
+          "notation": "やまと美術館",
+          "sourceRow": 210
+        }
+      ]
+    },
+    {
+      "lesson": 5,
+      "title": "第5課",
+      "vocabulary": [
+        {
+          "word": "いきます",
+          "notation": "行きます、行く",
+          "sourceRow": 212
+        },
+        {
+          "word": "きます",
+          "notation": "来ます、来る  くる",
+          "sourceRow": 213
+        },
+        {
+          "word": "かえります",
+          "notation": "帰ります、帰る　かえる",
+          "sourceRow": 214
+        },
+        {
+          "word": "がっこう",
+          "notation": "学校",
+          "sourceRow": 215
+        },
+        {
+          "word": "スーパー",
+          "notation": "supermarket",
+          "sourceRow": 216
+        },
+        {
+          "word": "えき",
+          "notation": "駅",
+          "sourceRow": 217
+        },
+        {
+          "word": "ひこうき",
+          "notation": "飛行機",
+          "sourceRow": 218
+        },
+        {
+          "word": "ふね",
+          "notation": "船",
+          "sourceRow": 219
+        },
+        {
+          "word": "でんしゃ",
+          "notation": "電車",
+          "sourceRow": 220
+        },
+        {
+          "word": "ちかてつ",
+          "notation": "地下鉄",
+          "sourceRow": 221
+        },
+        {
+          "word": "しんかんせん",
+          "notation": "新幹線",
+          "sourceRow": 222
+        },
+        {
+          "word": "タクシー",
+          "notation": "taxi",
+          "sourceRow": 223
+        },
+        {
+          "word": "じてんしゃ",
+          "notation": "自転車",
+          "sourceRow": 224
+        },
+        {
+          "word": "あるいて",
+          "notation": "歩いて",
+          "sourceRow": 225
+        },
+        {
+          "word": "ひと",
+          "notation": "人",
+          "sourceRow": 226
+        },
+        {
+          "word": "ともだち",
+          "notation": "友達",
+          "sourceRow": 227
+        },
+        {
+          "word": "かれ",
+          "notation": "彼",
+          "sourceRow": 228
+        },
+        {
+          "word": "かのじょ",
+          "notation": "彼女",
+          "sourceRow": 229
+        },
+        {
+          "word": "かぞく",
+          "notation": "家族",
+          "sourceRow": 230
+        },
+        {
+          "word": "ひとりで",
+          "notation": "一人で",
+          "sourceRow": 231
+        },
+        {
+          "word": "せんしゅう",
+          "notation": "先週",
+          "sourceRow": 232
+        },
+        {
+          "word": "こんしゅう",
+          "notation": "今週",
+          "sourceRow": 233
+        },
+        {
+          "word": "らいしゅう",
+          "notation": "来週",
+          "sourceRow": 234
+        },
+        {
+          "word": "せんげつ",
+          "notation": "先月",
+          "sourceRow": 235
+        },
+        {
+          "word": "こんげつ",
+          "notation": "今月",
+          "sourceRow": 236
+        },
+        {
+          "word": "らいげつ",
+          "notation": "来月",
+          "sourceRow": 237
+        },
+        {
+          "word": "きょねん",
+          "notation": "去年",
+          "sourceRow": 238
+        },
+        {
+          "word": "ことし",
+          "notation": "今年",
+          "sourceRow": 239
+        },
+        {
+          "word": "らいねん",
+          "notation": "来年",
+          "sourceRow": 240
+        },
+        {
+          "word": "～ねん",
+          "notation": "～年",
+          "sourceRow": 241
+        },
+        {
+          "word": "なんねん",
+          "notation": "何年",
+          "sourceRow": 242
+        },
+        {
+          "word": "～がつ",
+          "notation": "～月",
+          "sourceRow": 243
+        },
+        {
+          "word": "なんがつ",
+          "notation": "何月",
+          "sourceRow": 244
+        },
+        {
+          "word": "いちがつ",
+          "notation": "１月",
+          "sourceRow": 245
+        },
+        {
+          "word": "にがつ",
+          "notation": "２月",
+          "sourceRow": 246
+        },
+        {
+          "word": "さんがつ",
+          "notation": "３月",
+          "sourceRow": 247
+        },
+        {
+          "word": "しがつ",
+          "notation": "４月",
+          "sourceRow": 248
+        },
+        {
+          "word": "ごがつ",
+          "notation": "５月",
+          "sourceRow": 249
+        },
+        {
+          "word": "ろくがつ",
+          "notation": "６月",
+          "sourceRow": 250
+        },
+        {
+          "word": "しちがつ",
+          "notation": "７月",
+          "sourceRow": 251
+        },
+        {
+          "word": "はちがつ",
+          "notation": "８月",
+          "sourceRow": 252
+        },
+        {
+          "word": "くがつ",
+          "notation": "９月",
+          "sourceRow": 253
+        },
+        {
+          "word": "じゅうがつ",
+          "notation": "１０月",
+          "sourceRow": 254
+        },
+        {
+          "word": "じゅういちがつ",
+          "notation": "１１月",
+          "sourceRow": 255
+        },
+        {
+          "word": "じゅうにがつ",
+          "notation": "１２月",
+          "sourceRow": 256
+        },
+        {
+          "word": "ついたち",
+          "notation": "１日",
+          "sourceRow": 257
+        },
+        {
+          "word": "ふつか",
+          "notation": "２日",
+          "sourceRow": 258
+        },
+        {
+          "word": "みっか",
+          "notation": "３日",
+          "sourceRow": 259
+        },
+        {
+          "word": "よっか",
+          "notation": "４日",
+          "sourceRow": 260
+        },
+        {
+          "word": "いつか",
+          "notation": "５日",
+          "sourceRow": 261
+        },
+        {
+          "word": "むいか",
+          "notation": "６日",
+          "sourceRow": 262
+        },
+        {
+          "word": "なのか",
+          "notation": "７日",
+          "sourceRow": 263
+        },
+        {
+          "word": "ようか",
+          "notation": "８日",
+          "sourceRow": 264
+        },
+        {
+          "word": "ここのか",
+          "notation": "９日",
+          "sourceRow": 265
+        },
+        {
+          "word": "とおか",
+          "notation": "１０日",
+          "sourceRow": 266
+        },
+        {
+          "word": "じゅうよっか",
+          "notation": "１４日",
+          "sourceRow": 267
+        },
+        {
+          "word": "はつか",
+          "notation": "２０日",
+          "sourceRow": 268
+        },
+        {
+          "word": "にじゅうよっか",
+          "notation": "２４日",
+          "sourceRow": 269
+        },
+        {
+          "word": "～にち",
+          "notation": "～日",
+          "sourceRow": 270
+        },
+        {
+          "word": "なんにち",
+          "notation": "何日",
+          "sourceRow": 271
+        },
+        {
+          "word": "いつ",
+          "sourceRow": 272
+        },
+        {
+          "word": "たんじょうび",
+          "notation": "誕生日",
+          "sourceRow": 273
+        },
+        {
+          "word": "そうですね",
+          "sourceRow": 274
+        },
+        {
+          "word": "どうも ありがとう\nございました",
+          "sourceRow": 275
+        },
+        {
+          "word": "どういたしまして",
+          "sourceRow": 276
+        },
+        {
+          "word": "～ばんせん",
+          "notation": "～番線",
+          "sourceRow": 277
+        },
+        {
+          "word": "つぎの",
+          "notation": "次の",
+          "sourceRow": 278
+        },
+        {
+          "word": "ふつう",
+          "notation": "普通",
+          "sourceRow": 279
+        },
+        {
+          "word": "きゅうこう",
+          "notation": "急行",
+          "sourceRow": 280
+        },
+        {
+          "word": "とっきゅう",
+          "notation": "特急",
+          "sourceRow": 281
+        },
+        {
+          "word": "こうしえん",
+          "notation": "甲子園",
+          "sourceRow": 282
+        },
+        {
+          "word": "おおさかじょう",
+          "notation": "大阪城",
+          "sourceRow": 283
+        },
+        {
+          "word": "けんこくきねんび",
+          "notation": "建国記念日",
+          "sourceRow": 284
+        },
+        {
+          "word": "ゴールデンウィーク",
+          "notation": "Golden　Week",
+          "sourceRow": 285
+        }
+      ]
+    },
+    {
+      "lesson": 6,
+      "title": "第6課",
+      "vocabulary": [
+        {
+          "word": "たべます",
+          "notation": "食べます,たべる,たべた",
+          "sourceRow": 287
+        },
+        {
+          "word": "のみます",
+          "notation": "飲みます、のむ",
+          "sourceRow": 288
+        },
+        {
+          "word": "すいます",
+          "notation": "吸います、吸う",
+          "sourceRow": 289
+        },
+        {
+          "word": "みます",
+          "notation": "見ます、みる",
+          "sourceRow": 290
+        },
+        {
+          "word": "ききます",
+          "notation": "聞きます、聞く",
+          "sourceRow": 291
+        },
+        {
+          "word": "よみます",
+          "notation": "読みます、、よむ",
+          "sourceRow": 292
+        },
+        {
+          "word": "かきます",
+          "notation": "書きます、かく",
+          "sourceRow": 293
+        },
+        {
+          "word": "かいます",
+          "notation": "買います、買う",
+          "sourceRow": 294
+        },
+        {
+          "word": "とります",
+          "notation": "写真を撮ります、とる",
+          "sourceRow": 295
+        },
+        {
+          "word": "します",
+          "sourceRow": 296
+        },
+        {
+          "word": "あいます",
+          "notation": "人に会います、会う",
+          "sourceRow": 297
+        },
+        {
+          "word": "ごはん",
+          "notation": "ご飯",
+          "sourceRow": 298
+        },
+        {
+          "word": "あさごはん",
+          "notation": "朝ごはん（朝食ちょうしょく)",
+          "sourceRow": 299
+        },
+        {
+          "word": "ひるごはん",
+          "notation": "昼ごはん（昼食ちゅうしょく）",
+          "sourceRow": 300
+        },
+        {
+          "word": "ばんごはん",
+          "notation": "晩ごはん（夕食ゆうしょく）",
+          "sourceRow": 301
+        },
+        {
+          "word": "パン",
+          "sourceRow": 302
+        },
+        {
+          "word": "こめ",
+          "notation": "米",
+          "sourceRow": 303
+        },
+        {
+          "word": "たまご",
+          "notation": "卵",
+          "sourceRow": 304
+        },
+        {
+          "word": "にく",
+          "notation": "肉",
+          "sourceRow": 305
+        },
+        {
+          "word": "さかな",
+          "notation": "魚",
+          "sourceRow": 306
+        },
+        {
+          "word": "かい",
+          "notation": "貝",
+          "sourceRow": 307
+        },
+        {
+          "word": "やさい",
+          "notation": "野菜",
+          "sourceRow": 308
+        },
+        {
+          "word": "きゅうり",
+          "sourceRow": 309
+        },
+        {
+          "word": "トマト",
+          "sourceRow": 310
+        },
+        {
+          "word": "ねぎ",
+          "notation": "葱",
+          "sourceRow": 311
+        },
+        {
+          "word": "たまねぎ",
+          "notation": "玉葱",
+          "sourceRow": 312
+        },
+        {
+          "word": "じゃがいも",
+          "notation": "じゃが芋",
+          "sourceRow": 313
+        },
+        {
+          "word": "にんじん",
+          "notation": "人参",
+          "sourceRow": 314
+        },
+        {
+          "word": "くだもの",
+          "notation": "果物",
+          "sourceRow": 315
+        },
+        {
+          "word": "すいか",
+          "notation": "西瓜",
+          "sourceRow": 316
+        },
+        {
+          "word": "りんご",
+          "sourceRow": 317
+        },
+        {
+          "word": "バナナ",
+          "sourceRow": 318
+        },
+        {
+          "word": "みず",
+          "notation": "水",
+          "sourceRow": 319
+        },
+        {
+          "word": "おちゃ",
+          "notation": "お茶",
+          "sourceRow": 320
+        },
+        {
+          "word": "こうちゃ",
+          "notation": "紅茶",
+          "sourceRow": 321
+        },
+        {
+          "word": "ぎゅうにゅう",
+          "notation": "牛乳",
+          "sourceRow": 322
+        },
+        {
+          "word": "ミルク",
+          "notation": "milk",
+          "sourceRow": 323
+        },
+        {
+          "word": "ジュース",
+          "notation": "juice",
+          "sourceRow": 324
+        },
+        {
+          "word": "ビール",
+          "notation": "beer",
+          "sourceRow": 325
+        },
+        {
+          "word": "（お）さけ",
+          "notation": "（お）酒",
+          "sourceRow": 326
+        },
+        {
+          "word": "たばこ",
+          "sourceRow": 327
+        },
+        {
+          "word": "てがみ",
+          "notation": "手紙",
+          "sourceRow": 328
+        },
+        {
+          "word": "レポート",
+          "notation": "report",
+          "sourceRow": 329
+        },
+        {
+          "word": "しゃしん",
+          "notation": "写真",
+          "sourceRow": 330
+        },
+        {
+          "word": "ビデオ",
+          "notation": "video",
+          "sourceRow": 331
+        },
+        {
+          "word": "みせ",
+          "notation": "店",
+          "sourceRow": 332
+        },
+        {
+          "word": "にわ",
+          "notation": "庭",
+          "sourceRow": 333
+        },
+        {
+          "word": "しゅくだい",
+          "notation": "宿題",
+          "sourceRow": 334
+        },
+        {
+          "word": "テニス",
+          "notation": "tennis",
+          "sourceRow": 335
+        },
+        {
+          "word": "サッカー",
+          "notation": "soccer",
+          "sourceRow": 336
+        },
+        {
+          "word": "（お）はなみ",
+          "notation": "（お）花見",
+          "sourceRow": 337
+        },
+        {
+          "word": "なに",
+          "notation": "何をV",
+          "sourceRow": 338
+        },
+        {
+          "word": "いっしょに",
+          "notation": "一緒に",
+          "sourceRow": 339
+        },
+        {
+          "word": "ちょっと",
+          "sourceRow": 340
+        },
+        {
+          "word": "いつも",
+          "sourceRow": 341
+        },
+        {
+          "word": "ときどき",
+          "notation": "時々",
+          "sourceRow": 342
+        },
+        {
+          "word": "それから",
+          "sourceRow": 343
+        },
+        {
+          "word": "ええ",
+          "sourceRow": 344
+        },
+        {
+          "word": "いいですね",
+          "sourceRow": 345
+        },
+        {
+          "word": "わかりました",
+          "sourceRow": 346
+        },
+        {
+          "word": "なんですか",
+          "notation": "何ですか",
+          "sourceRow": 347
+        },
+        {
+          "word": "じゃ、また",
+          "sourceRow": 348
+        },
+        {
+          "word": "メキシコ",
+          "notation": "Mexico",
+          "sourceRow": 349
+        },
+        {
+          "word": "おおさかデパート",
+          "notation": "大阪デパート",
+          "sourceRow": 350
+        },
+        {
+          "word": "つるや",
+          "sourceRow": 351
+        },
+        {
+          "word": "フランスや",
+          "notation": "フランス屋",
+          "sourceRow": 352
+        },
+        {
+          "word": "まいにちや",
+          "notation": "毎日屋",
+          "sourceRow": 353
+        },
+        {
+          "word": "Vませんか",
+          "sourceRow": 354
+        },
+        {
+          "word": "Vましょう",
+          "sourceRow": 355
+        }
+      ]
+    },
+    {
+      "lesson": 7,
+      "title": "第7課",
+      "vocabulary": [
+        {
+          "word": "きります",
+          "notation": "切ります　切る　きる",
+          "sourceRow": 357
+        },
+        {
+          "word": "おくります",
+          "notation": "送ります　送る",
+          "sourceRow": 358
+        },
+        {
+          "word": "あげます",
+          "notation": "あげます　あげる",
+          "sourceRow": 359
+        },
+        {
+          "word": "もらいます",
+          "notation": "もらいます　もらう",
+          "sourceRow": 360
+        },
+        {
+          "word": "かします",
+          "notation": "貸します　貸す",
+          "sourceRow": 361
+        },
+        {
+          "word": "かります",
+          "notation": "借ります　借りる",
+          "sourceRow": 362
+        },
+        {
+          "word": "おしえます",
+          "notation": "教えます　教える",
+          "sourceRow": 363
+        },
+        {
+          "word": "ならいます",
+          "notation": "習います　習う",
+          "sourceRow": 364
+        },
+        {
+          "word": "かけます",
+          "notation": "かけます　かける",
+          "sourceRow": 365
+        },
+        {
+          "word": "て",
+          "notation": "手",
+          "sourceRow": 366
+        },
+        {
+          "word": "はし",
+          "notation": "箸",
+          "sourceRow": 367
+        },
+        {
+          "word": "スプーン",
+          "notation": "spoon",
+          "sourceRow": 368
+        },
+        {
+          "word": "ナイフ",
+          "notation": "knife",
+          "sourceRow": 369
+        },
+        {
+          "word": "フォーク",
+          "notation": "fork",
+          "sourceRow": 370
+        },
+        {
+          "word": "はさみ　　（はさみ）",
+          "sourceRow": 371
+        },
+        {
+          "word": "パソコン",
+          "notation": "personal computer",
+          "sourceRow": 372
+        },
+        {
+          "word": "ケータイ",
+          "notation": "携帯電話",
+          "sourceRow": 373
+        },
+        {
+          "word": "メール",
+          "notation": "Email",
+          "sourceRow": 374
+        },
+        {
+          "word": "ねんがじょう",
+          "notation": "年賀状",
+          "sourceRow": 375
+        },
+        {
+          "word": "パンチ",
+          "notation": "punch",
+          "sourceRow": 376
+        },
+        {
+          "word": "ホッチキス",
+          "sourceRow": 377
+        },
+        {
+          "word": "セロテープ",
+          "notation": "sellotape",
+          "sourceRow": 378
+        },
+        {
+          "word": "けしゴム",
+          "notation": "消しゴム",
+          "sourceRow": 379
+        },
+        {
+          "word": "かみ",
+          "notation": "紙",
+          "sourceRow": 380
+        },
+        {
+          "word": "はな",
+          "notation": "花",
+          "sourceRow": 381
+        },
+        {
+          "word": "シャツ",
+          "sourceRow": 382
+        },
+        {
+          "word": "プレゼント",
+          "notation": "present",
+          "sourceRow": 383
+        },
+        {
+          "word": "にもつ",
+          "notation": "荷物",
+          "sourceRow": 384
+        },
+        {
+          "word": "おかね",
+          "notation": "お金",
+          "sourceRow": 385
+        },
+        {
+          "word": "きっぷ",
+          "notation": "切符",
+          "sourceRow": 386
+        },
+        {
+          "word": "クリスマス",
+          "notation": "Christmas",
+          "sourceRow": 387
+        },
+        {
+          "word": "ちち",
+          "notation": "父",
+          "sourceRow": 388
+        },
+        {
+          "word": "おとうさん",
+          "notation": "お父さん",
+          "sourceRow": 389
+        },
+        {
+          "word": "はは",
+          "notation": "母",
+          "sourceRow": 390
+        },
+        {
+          "word": "おかあさん",
+          "notation": "お母さん",
+          "sourceRow": 391
+        },
+        {
+          "word": "もう",
+          "notation": "もう～ました",
+          "sourceRow": 392
+        },
+        {
+          "word": "まだです",
+          "sourceRow": 393
+        },
+        {
+          "word": "これから",
+          "sourceRow": 394
+        },
+        {
+          "word": "すてきですね",
+          "notation": "素敵ですね",
+          "sourceRow": 395
+        },
+        {
+          "word": "いらっしゃい",
+          "sourceRow": 396
+        },
+        {
+          "word": "どうぞ おあがりください",
+          "sourceRow": 397
+        },
+        {
+          "word": "しつれいします",
+          "notation": "失礼します",
+          "sourceRow": 398
+        },
+        {
+          "word": "～は いかがですか",
+          "sourceRow": 399
+        },
+        {
+          "word": "いただきます",
+          "notation": "頂きます",
+          "sourceRow": 400
+        },
+        {
+          "word": "ごちそうさま（でした）",
+          "sourceRow": 401
+        },
+        {
+          "word": "スペイン",
+          "notation": "Spain",
+          "sourceRow": 402
+        }
+      ]
+    },
+    {
+      "lesson": 8,
+      "title": "第8課",
+      "vocabulary": [
+        {
+          "word": "ハンサム",
+          "sourceRow": 404
+        },
+        {
+          "word": "きれい",
+          "notation": "綺麗",
+          "sourceRow": 405
+        },
+        {
+          "word": "しずか",
+          "notation": "静か",
+          "sourceRow": 406
+        },
+        {
+          "word": "にぎやか",
+          "notation": "賑やか",
+          "sourceRow": 407
+        },
+        {
+          "word": "ゆうめい",
+          "notation": "有名",
+          "sourceRow": 408
+        },
+        {
+          "word": "しんせつ",
+          "notation": "親切",
+          "sourceRow": 409
+        },
+        {
+          "word": "げんき",
+          "notation": "元気",
+          "sourceRow": 410
+        },
+        {
+          "word": "ひま",
+          "notation": "暇",
+          "sourceRow": 411
+        },
+        {
+          "word": "べんり",
+          "notation": "便利",
+          "sourceRow": 412
+        },
+        {
+          "word": "すてき",
+          "notation": "素敵",
+          "sourceRow": 413
+        },
+        {
+          "word": "おおきい",
+          "notation": "大きい",
+          "sourceRow": 414
+        },
+        {
+          "word": "ちいさい",
+          "notation": "小さい",
+          "sourceRow": 415
+        },
+        {
+          "word": "あたらしい",
+          "notation": "新しい",
+          "sourceRow": 416
+        },
+        {
+          "word": "ふるい",
+          "notation": "古い",
+          "sourceRow": 417
+        },
+        {
+          "word": "いい（よい）",
+          "notation": "良い",
+          "sourceRow": 418
+        },
+        {
+          "word": "わるい",
+          "notation": "悪い",
+          "sourceRow": 419
+        },
+        {
+          "word": "あつい",
+          "notation": "暑い",
+          "sourceRow": 420
+        },
+        {
+          "word": "さむい",
+          "notation": "寒い",
+          "sourceRow": 421
+        },
+        {
+          "word": "つめたい",
+          "notation": "冷たい",
+          "sourceRow": 422
+        },
+        {
+          "word": "むずかしい",
+          "notation": "難しい",
+          "sourceRow": 423
+        },
+        {
+          "word": "やさしい",
+          "notation": "易しい",
+          "sourceRow": 424
+        },
+        {
+          "word": "たかい",
+          "notation": "高い",
+          "sourceRow": 425
+        },
+        {
+          "word": "やすい",
+          "notation": "安い",
+          "sourceRow": 426
+        },
+        {
+          "word": "ひくい",
+          "notation": "低い",
+          "sourceRow": 427
+        },
+        {
+          "word": "おもしろい",
+          "notation": "面白い",
+          "sourceRow": 428
+        },
+        {
+          "word": "おいしい",
+          "notation": "美味しい",
+          "sourceRow": 429
+        },
+        {
+          "word": "いそがしい",
+          "notation": "忙しい",
+          "sourceRow": 430
+        },
+        {
+          "word": "たのしい",
+          "notation": "楽しい",
+          "sourceRow": 431
+        },
+        {
+          "word": "しろい",
+          "notation": "白い",
+          "sourceRow": 432
+        },
+        {
+          "word": "くろい",
+          "notation": "黒い",
+          "sourceRow": 433
+        },
+        {
+          "word": "あかい",
+          "notation": "赤い",
+          "sourceRow": 434
+        },
+        {
+          "word": "さくら",
+          "notation": "桜",
+          "sourceRow": 435
+        },
+        {
+          "word": "やま",
+          "notation": "山",
+          "sourceRow": 436
+        },
+        {
+          "word": "まち",
+          "notation": "町",
+          "sourceRow": 437
+        },
+        {
+          "word": "たべもの　（たべもの）",
+          "notation": "食べ物",
+          "sourceRow": 438
+        },
+        {
+          "word": "ところ",
+          "notation": "所",
+          "sourceRow": 439
+        },
+        {
+          "word": "りょう",
+          "notation": "寮",
+          "sourceRow": 440
+        },
+        {
+          "word": "レストラン",
+          "sourceRow": 441
+        },
+        {
+          "word": "せいかつ",
+          "notation": "生活",
+          "sourceRow": 442
+        },
+        {
+          "word": "しごと　　（おしごと）",
+          "notation": "（お）仕事",
+          "sourceRow": 443
+        },
+        {
+          "word": "どう",
+          "notation": "どうですか",
+          "sourceRow": 444
+        },
+        {
+          "word": "どんなN",
+          "notation": "どんなうちですか",
+          "sourceRow": 445
+        },
+        {
+          "word": "とても",
+          "notation": "とても便利です",
+          "sourceRow": 446
+        },
+        {
+          "word": "あまり",
+          "notation": "あまり よくないです",
+          "sourceRow": 447
+        },
+        {
+          "word": "そして",
+          "notation": "～です。そして、～です。",
+          "sourceRow": 448
+        },
+        {
+          "word": "～が、",
+          "notation": "～ですが、～です",
+          "sourceRow": 449
+        },
+        {
+          "word": "おげんきですか",
+          "notation": "お元気ですか",
+          "sourceRow": 450
+        },
+        {
+          "word": "そうですね",
+          "sourceRow": 451
+        },
+        {
+          "word": "もういっぱい\nいかがですか",
+          "notation": "もう一杯いかがですか",
+          "sourceRow": 452
+        },
+        {
+          "word": "いいえ、けっこうです",
+          "sourceRow": 453
+        },
+        {
+          "word": "もう～ですね",
+          "sourceRow": 454
+        },
+        {
+          "word": "そろそろしつれいします",
+          "notation": "そろそろ失礼します",
+          "sourceRow": 455
+        },
+        {
+          "word": "いいえ。",
+          "sourceRow": 456
+        },
+        {
+          "word": "また\n いらっしゃってください",
+          "sourceRow": 457
+        },
+        {
+          "word": "シャンハイ",
+          "notation": "上海",
+          "sourceRow": 458
+        },
+        {
+          "word": "きんかくじ",
+          "notation": "金閣寺",
+          "sourceRow": 459
+        },
+        {
+          "word": "ならこうえん",
+          "notation": "奈良公園",
+          "sourceRow": 460
+        },
+        {
+          "word": "ふじさん",
+          "notation": "富士山",
+          "sourceRow": 461
+        },
+        {
+          "word": "しちにんのさむらい",
+          "notation": "七人の侍",
+          "sourceRow": 462
+        }
+      ]
+    },
+    {
+      "lesson": 9,
+      "title": "第9課",
+      "vocabulary": [
+        {
+          "word": "わかります",
+          "notation": "～がわかります、わかる",
+          "sourceRow": 464
+        },
+        {
+          "word": "あります",
+          "notation": "～があります、ある",
+          "sourceRow": 465
+        },
+        {
+          "word": "すき",
+          "notation": "～が好き",
+          "sourceRow": 466
+        },
+        {
+          "word": "きらい",
+          "notation": "～が嫌い",
+          "sourceRow": 467
+        },
+        {
+          "word": "じょうず",
+          "notation": "～が上手",
+          "sourceRow": 468
+        },
+        {
+          "word": "へた",
+          "notation": "～が下手",
+          "sourceRow": 469
+        },
+        {
+          "word": "のみもの",
+          "notation": "飲み物",
+          "sourceRow": 470
+        },
+        {
+          "word": "りょうり",
+          "notation": "料理",
+          "sourceRow": 471
+        },
+        {
+          "word": "スポーツ",
+          "notation": "sports",
+          "sourceRow": 472
+        },
+        {
+          "word": "やきゅう",
+          "notation": "野球",
+          "sourceRow": 473
+        },
+        {
+          "word": "ダンス",
+          "notation": "dance",
+          "sourceRow": 474
+        },
+        {
+          "word": "りょこう",
+          "notation": "旅行",
+          "sourceRow": 475
+        },
+        {
+          "word": "おんがく",
+          "notation": "音楽",
+          "sourceRow": 476
+        },
+        {
+          "word": "うた",
+          "notation": "歌",
+          "sourceRow": 477
+        },
+        {
+          "word": "クラシック",
+          "notation": "classic",
+          "sourceRow": 478
+        },
+        {
+          "word": "ジャズ",
+          "notation": "jazz",
+          "sourceRow": 479
+        },
+        {
+          "word": "コンサート",
+          "notation": "concert",
+          "sourceRow": 480
+        },
+        {
+          "word": "カラオケ",
+          "notation": "KARAOKE",
+          "sourceRow": 481
+        },
+        {
+          "word": "かぶき",
+          "notation": "歌舞伎",
+          "sourceRow": 482
+        },
+        {
+          "word": "え",
+          "notation": "絵",
+          "sourceRow": 483
+        },
+        {
+          "word": "じ",
+          "notation": "字",
+          "sourceRow": 484
+        },
+        {
+          "word": "かんじ",
+          "notation": "漢字",
+          "sourceRow": 485
+        },
+        {
+          "word": "ひらがな  　ひらがな",
+          "sourceRow": 486
+        },
+        {
+          "word": "かたかな　　かたかな",
+          "sourceRow": 487
+        },
+        {
+          "word": "ローマじ　　ローマじ",
+          "notation": "ローマ字",
+          "sourceRow": 488
+        },
+        {
+          "word": "こまかいおかね",
+          "notation": "細かいお金",
+          "sourceRow": 489
+        },
+        {
+          "word": "チケット",
+          "notation": "ticket",
+          "sourceRow": 490
+        },
+        {
+          "word": "じかん",
+          "notation": "時間",
+          "sourceRow": 491
+        },
+        {
+          "word": "ようじ",
+          "notation": "用事",
+          "sourceRow": 492
+        },
+        {
+          "word": "やくそく",
+          "notation": "約束",
+          "sourceRow": 493
+        },
+        {
+          "word": "アルバイト",
+          "sourceRow": 494
+        },
+        {
+          "word": "ごしゅじん",
+          "notation": "ご主人",
+          "sourceRow": 495
+        },
+        {
+          "word": "おっと・　しゅじん",
+          "notation": "夫・　主人",
+          "sourceRow": 496
+        },
+        {
+          "word": "おくさん",
+          "notation": "奥さん",
+          "sourceRow": 497
+        },
+        {
+          "word": "つま・　かない",
+          "notation": "妻・　家内",
+          "sourceRow": 498
+        },
+        {
+          "word": "こども",
+          "notation": "子ども",
+          "sourceRow": 499
+        },
+        {
+          "word": "よく",
+          "sourceRow": 500
+        },
+        {
+          "word": "だいたい",
+          "sourceRow": 501
+        },
+        {
+          "word": "たくさん",
+          "sourceRow": 502
+        },
+        {
+          "word": "すこし",
+          "notation": "少し",
+          "sourceRow": 503
+        },
+        {
+          "word": "ぜんぜん",
+          "notation": "全然",
+          "sourceRow": 504
+        },
+        {
+          "word": "はやく",
+          "notation": "早く",
+          "sourceRow": 505
+        },
+        {
+          "word": "はやく",
+          "notation": "速く",
+          "sourceRow": 506
+        },
+        {
+          "word": "～から",
+          "notation": "（理由）から",
+          "sourceRow": 507
+        },
+        {
+          "word": "どうして",
+          "sourceRow": 508
+        },
+        {
+          "word": "かしてください",
+          "notation": "貸してください",
+          "sourceRow": 509
+        },
+        {
+          "word": "いいですよ",
+          "sourceRow": 510
+        },
+        {
+          "word": "ざんねんですが",
+          "notation": "残念ですが",
+          "sourceRow": 511
+        },
+        {
+          "word": "ああ",
+          "sourceRow": 512
+        },
+        {
+          "word": "いっしょにいかがですか",
+          "notation": "一緒にいかがですか",
+          "sourceRow": 513
+        },
+        {
+          "word": "～は ちょっと",
+          "sourceRow": 514
+        },
+        {
+          "word": "だめですか",
+          "sourceRow": 515
+        },
+        {
+          "word": "また\nこんどおねがいします",
+          "notation": "また今度お願いします",
+          "sourceRow": 516
+        },
+        {
+          "word": "ポップス",
+          "sourceRow": 517
+        },
+        {
+          "word": "みんよう",
+          "notation": "民謡",
+          "sourceRow": 518
+        },
+        {
+          "word": "SF 　エスエフ",
+          "notation": "Science　Fiction",
+          "sourceRow": 519
+        },
+        {
+          "word": "ホラー",
+          "notation": "horror",
+          "sourceRow": 520
+        },
+        {
+          "word": "アニメ",
+          "notation": "animation",
+          "sourceRow": 521
+        },
+        {
+          "word": "アクション",
+          "notation": "action",
+          "sourceRow": 522
+        },
+        {
+          "word": "サッカー",
+          "notation": "soccer",
+          "sourceRow": 523
+        },
+        {
+          "word": "バスケットボール",
+          "notation": "basketball",
+          "sourceRow": 524
+        },
+        {
+          "word": "バドミントン",
+          "notation": "badminton",
+          "sourceRow": 525
+        }
+      ]
+    },
+    {
+      "lesson": 10,
+      "title": "第10課",
+      "vocabulary": [
+        {
+          "word": "あります",
+          "notation": "～があります、ある",
+          "sourceRow": 527
+        },
+        {
+          "word": "います",
+          "notation": "～がいます、いる",
+          "sourceRow": 528
+        },
+        {
+          "word": "いろいろ（な）N",
+          "sourceRow": 529
+        },
+        {
+          "word": "おとこのひと",
+          "notation": "男の人",
+          "sourceRow": 530
+        },
+        {
+          "word": "おとこのこ",
+          "notation": "男の子",
+          "sourceRow": 531
+        },
+        {
+          "word": "おんなのひと",
+          "notation": "女の人",
+          "sourceRow": 532
+        },
+        {
+          "word": "おんなのこ",
+          "notation": "女の子",
+          "sourceRow": 533
+        },
+        {
+          "word": "いぬ",
+          "notation": "犬",
+          "sourceRow": 534
+        },
+        {
+          "word": "ねこ",
+          "notation": "猫",
+          "sourceRow": 535
+        },
+        {
+          "word": "パンダ",
+          "sourceRow": 536
+        },
+        {
+          "word": "ぞう",
+          "notation": "象",
+          "sourceRow": 537
+        },
+        {
+          "word": "き",
+          "notation": "木",
+          "sourceRow": 538
+        },
+        {
+          "word": "もの",
+          "notation": "物",
+          "sourceRow": 539
+        },
+        {
+          "word": "でんち",
+          "notation": "電池",
+          "sourceRow": 540
+        },
+        {
+          "word": "はこ",
+          "notation": "箱",
+          "sourceRow": 541
+        },
+        {
+          "word": "スイッチ     (スイッチ)",
+          "notation": "switch",
+          "sourceRow": 542
+        },
+        {
+          "word": "れいぞうこ",
+          "notation": "冷蔵庫",
+          "sourceRow": 543
+        },
+        {
+          "word": "テーブル",
+          "sourceRow": 544
+        },
+        {
+          "word": "ベッド",
+          "notation": "bed",
+          "sourceRow": 545
+        },
+        {
+          "word": "たな",
+          "notation": "棚、飲み物の棚、本棚",
+          "sourceRow": 546
+        },
+        {
+          "word": "ドア",
+          "notation": "door",
+          "sourceRow": 547
+        },
+        {
+          "word": "まど",
+          "notation": "窓",
+          "sourceRow": 548
+        },
+        {
+          "word": "ポスト",
+          "notation": "post",
+          "sourceRow": 549
+        },
+        {
+          "word": "ビル",
+          "notation": "building",
+          "sourceRow": 550
+        },
+        {
+          "word": "エーティーエム",
+          "notation": "ATM",
+          "sourceRow": 551
+        },
+        {
+          "word": "コンビニ",
+          "notation": "convenience store",
+          "sourceRow": 552
+        },
+        {
+          "word": "こうえん",
+          "notation": "公園",
+          "sourceRow": 553
+        },
+        {
+          "word": "きっさてん",
+          "notation": "喫茶店",
+          "sourceRow": 554
+        },
+        {
+          "word": "～や",
+          "notation": "お土産屋、花屋、～屋",
+          "sourceRow": 555
+        },
+        {
+          "word": "のりば",
+          "notation": "バス乗り場、～乗り場",
+          "sourceRow": 556
+        },
+        {
+          "word": "けん",
+          "notation": "千葉県、福岡県、～",
+          "sourceRow": 557
+        },
+        {
+          "word": "うえ",
+          "notation": "上",
+          "sourceRow": 558
+        },
+        {
+          "word": "した",
+          "notation": "下",
+          "sourceRow": 559
+        },
+        {
+          "word": "まえ",
+          "notation": "前",
+          "sourceRow": 560
+        },
+        {
+          "word": "うしろ",
+          "notation": "後ろ",
+          "sourceRow": 561
+        },
+        {
+          "word": "みぎ",
+          "notation": "右",
+          "sourceRow": 562
+        },
+        {
+          "word": "ひだり",
+          "notation": "左",
+          "sourceRow": 563
+        },
+        {
+          "word": "なか",
+          "notation": "中",
+          "sourceRow": 564
+        },
+        {
+          "word": "そと",
+          "notation": "外",
+          "sourceRow": 565
+        },
+        {
+          "word": "となり",
+          "notation": "隣",
+          "sourceRow": 566
+        },
+        {
+          "word": "ちかく     （ちかく）",
+          "notation": "近く",
+          "sourceRow": 567
+        },
+        {
+          "word": "あいだ",
+          "notation": "AとBの間",
+          "sourceRow": 568
+        },
+        {
+          "word": "～や～（など）",
+          "sourceRow": 569
+        },
+        {
+          "word": "どうも すみません",
+          "sourceRow": 570
+        },
+        {
+          "word": "ナンプラー",
+          "notation": "ニュックマム",
+          "sourceRow": 571
+        },
+        {
+          "word": "コーナー",
+          "notation": "corner",
+          "sourceRow": 572
+        },
+        {
+          "word": "いちばんした",
+          "notation": "一番下",
+          "sourceRow": 573
+        },
+        {
+          "word": "とうきょう\nディズニーランド",
+          "notation": "東京ディズニーランド",
+          "sourceRow": 574
+        },
+        {
+          "word": "アジアストア",
+          "sourceRow": 575
+        },
+        {
+          "word": "げんかん",
+          "notation": "玄関",
+          "sourceRow": 576
+        },
+        {
+          "word": "だいどころ",
+          "notation": "台所",
+          "sourceRow": 577
+        },
+        {
+          "word": "しょくどう",
+          "notation": "食堂",
+          "sourceRow": 578
+        },
+        {
+          "word": "いま",
+          "notation": "居間",
+          "sourceRow": 579
+        },
+        {
+          "word": "しんしつ",
+          "notation": "寝室",
+          "sourceRow": 580
+        },
+        {
+          "word": "ろうか",
+          "notation": "廊下",
+          "sourceRow": 581
+        },
+        {
+          "word": "ベランダ",
+          "notation": "veranda",
+          "sourceRow": 582
+        }
+      ]
+    }
+  ]
+}

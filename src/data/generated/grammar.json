@@ -1,0 +1,342 @@
+{
+  "level": 1,
+  "world": "Bird House",
+  "sourceFile": "みんなの日本語 第1～10課.xlsx",
+  "lessons": [
+    {
+      "lesson": 1,
+      "title": "第1課",
+      "objective": "初対面の人と簡単な挨拶と自己紹介ができる",
+      "grammar": [
+        {
+          "id": "lesson-1-grammar-1",
+          "pattern": "名詞文：～は…です。／～は…じゃありません。",
+          "sourceRow": 2
+        },
+        {
+          "id": "lesson-1-grammar-2",
+          "pattern": "～は～ですか？",
+          "sourceRow": 4
+        },
+        {
+          "id": "lesson-1-grammar-3",
+          "pattern": "～の…（所属）",
+          "sourceRow": 5
+        },
+        {
+          "id": "lesson-1-grammar-4",
+          "pattern": "～も…です。",
+          "sourceRow": 6
+        },
+        {
+          "id": "lesson-1-grammar-5",
+          "pattern": "～は…歳です。",
+          "sourceRow": 7
+        }
+      ]
+    },
+    {
+      "lesson": 2,
+      "title": "第2課",
+      "objective": "物を指し示して、それが何か聞ける。物の持ち主が言える。",
+      "grammar": [
+        {
+          "id": "lesson-2-grammar-1",
+          "pattern": "これ・それ・あれは［物］です。",
+          "sourceRow": 10
+        },
+        {
+          "id": "lesson-2-grammar-2",
+          "pattern": "これ・それ・あれは～ですか、～ですか？",
+          "sourceRow": 11
+        },
+        {
+          "id": "lesson-2-grammar-3",
+          "pattern": "これ・それ・あれは［内容］の［物］です。",
+          "sourceRow": 12
+        },
+        {
+          "id": "lesson-2-grammar-4",
+          "pattern": "これ・それ・あれは［人］の［物］です。",
+          "sourceRow": 13
+        },
+        {
+          "id": "lesson-2-grammar-5",
+          "pattern": "これ・それ・あれは［人］のですか？",
+          "sourceRow": 14
+        },
+        {
+          "id": "lesson-2-grammar-6",
+          "pattern": "この・その・あの［物］は［人］のですか？",
+          "sourceRow": 15
+        }
+      ]
+    },
+    {
+      "lesson": 3,
+      "title": "第3課",
+      "objective": "場所が示せる・尋ねる。所属が言える。値段を聞いて簡単な買い物ができる。",
+      "grammar": [
+        {
+          "id": "lesson-3-grammar-1",
+          "pattern": "ここは［場所］です。",
+          "sourceRow": 18
+        },
+        {
+          "id": "lesson-3-grammar-2",
+          "pattern": "［場所・物・人］は、ここ（こちら）です。",
+          "sourceRow": 19
+        },
+        {
+          "id": "lesson-3-grammar-3",
+          "pattern": "［物・場所］は［場所］です。",
+          "sourceRow": 20
+        },
+        {
+          "id": "lesson-3-grammar-4",
+          "pattern": "国/会社は～です。",
+          "sourceRow": 21
+        },
+        {
+          "id": "lesson-3-grammar-5",
+          "pattern": "［国・会社名］の～です。",
+          "sourceRow": 22
+        },
+        {
+          "id": "lesson-3-grammar-6",
+          "pattern": "～は…円です。",
+          "sourceRow": 23
+        }
+      ]
+    },
+    {
+      "lesson": 4,
+      "title": "第4課",
+      "objective": "時刻・曜日が言える。簡単な日常の行動が言える。",
+      "grammar": [
+        {
+          "id": "lesson-4-grammar-1",
+          "pattern": "～時～分です。",
+          "sourceRow": 26
+        },
+        {
+          "id": "lesson-4-grammar-2",
+          "pattern": "～は～曜日です。",
+          "sourceRow": 27
+        },
+        {
+          "id": "lesson-4-grammar-3",
+          "pattern": "～は…時から…時までです。",
+          "sourceRow": 28
+        },
+        {
+          "id": "lesson-4-grammar-4",
+          "pattern": "～時に…ます。",
+          "sourceRow": 29
+        },
+        {
+          "id": "lesson-4-grammar-5",
+          "pattern": "～時から…時まで～ます。",
+          "sourceRow": 30
+        },
+        {
+          "id": "lesson-4-grammar-6",
+          "pattern": "動詞文：～ます・ました・ません・ませんでした。",
+          "sourceRow": 31
+        }
+      ]
+    },
+    {
+      "lesson": 5,
+      "title": "第5課",
+      "objective": "目的地と交通手段が言える。乗り物を利用して目的地に行ける",
+      "grammar": [
+        {
+          "id": "lesson-5-grammar-1",
+          "pattern": "［場所］へ行きます。",
+          "sourceRow": 35
+        },
+        {
+          "id": "lesson-5-grammar-2",
+          "pattern": "［乗り物］で行きます。",
+          "sourceRow": 36
+        },
+        {
+          "id": "lesson-5-grammar-3",
+          "pattern": "［人］と行きます。",
+          "sourceRow": 37
+        },
+        {
+          "id": "lesson-5-grammar-4",
+          "pattern": "［日時］に行きます。",
+          "sourceRow": 38
+        },
+        {
+          "id": "lesson-5-grammar-5",
+          "pattern": "➀～④へ/に来ます。来ました。",
+          "sourceRow": 39
+        },
+        {
+          "id": "lesson-5-grammar-6",
+          "pattern": "誕生日は～月～日です。",
+          "sourceRow": 40
+        }
+      ]
+    },
+    {
+      "lesson": 6,
+      "title": "第6課",
+      "objective": "日常生活の基本的な行動が言える。人を誘う。受ける。",
+      "grammar": [
+        {
+          "id": "lesson-6-grammar-1",
+          "pattern": "～を…ます。",
+          "sourceRow": 43
+        },
+        {
+          "id": "lesson-6-grammar-2",
+          "pattern": "何をしますか？",
+          "sourceRow": 44
+        },
+        {
+          "id": "lesson-6-grammar-3",
+          "pattern": "［場所］で～ます。",
+          "sourceRow": 45
+        },
+        {
+          "id": "lesson-6-grammar-4",
+          "pattern": "～ませんか。/～ましょう。",
+          "sourceRow": 46
+        }
+      ]
+    },
+    {
+      "lesson": 7,
+      "title": "第7課",
+      "objective": "日本語で分からないものを尋ねる。物の授受について事実を伝えられる。",
+      "grammar": [
+        {
+          "id": "lesson-7-grammar-1",
+          "pattern": "［道具・手段］で～ます。",
+          "sourceRow": 49
+        },
+        {
+          "id": "lesson-7-grammar-2",
+          "pattern": "［言語］で～ます。",
+          "sourceRow": 50
+        },
+        {
+          "id": "lesson-7-grammar-3",
+          "pattern": "～は［言語］で～です。",
+          "sourceRow": 51
+        },
+        {
+          "id": "lesson-7-grammar-4",
+          "pattern": "わたしは［人］に［物］を～ます。",
+          "sourceRow": 52
+        },
+        {
+          "id": "lesson-7-grammar-5",
+          "pattern": "もう～ました。",
+          "sourceRow": 53
+        }
+      ]
+    },
+    {
+      "lesson": 8,
+      "title": "第8課",
+      "objective": "身の回りの物事の様子、感想が簡単に言える。",
+      "grammar": [
+        {
+          "id": "lesson-8-grammar-1",
+          "pattern": "形容詞文：～は［形］です。",
+          "sourceRow": 56
+        },
+        {
+          "id": "lesson-8-grammar-2",
+          "pattern": "～は［い形］くないです。",
+          "sourceRow": 57
+        },
+        {
+          "id": "lesson-8-grammar-3",
+          "pattern": "～は［な形］じゃありません。",
+          "sourceRow": 58
+        },
+        {
+          "id": "lesson-8-grammar-4",
+          "pattern": "～は［い形＋名詞］です。",
+          "sourceRow": 59
+        },
+        {
+          "id": "lesson-8-grammar-5",
+          "pattern": "～は［な形＋名詞］です。",
+          "sourceRow": 60
+        }
+      ]
+    },
+    {
+      "lesson": 9,
+      "title": "第9課",
+      "objective": "",
+      "grammar": [
+        {
+          "id": "lesson-9-grammar-1",
+          "pattern": "好き/嫌い/上手/下手",
+          "sourceRow": 63
+        },
+        {
+          "id": "lesson-9-grammar-2",
+          "pattern": "わかります/あります",
+          "sourceRow": 64
+        },
+        {
+          "id": "lesson-9-grammar-3",
+          "pattern": "程度の副詞",
+          "sourceRow": 65
+        },
+        {
+          "id": "lesson-9-grammar-4",
+          "pattern": "［理由］から［結果］",
+          "sourceRow": 66
+        },
+        {
+          "id": "lesson-9-grammar-5",
+          "pattern": "どうして",
+          "sourceRow": 67
+        }
+      ]
+    },
+    {
+      "lesson": 10,
+      "title": "第10課",
+      "objective": "人や物の存在について話せる。人や物の所在について言える。",
+      "grammar": [
+        {
+          "id": "lesson-10-grammar-1",
+          "pattern": "［場所］に［物］があります/います（存在文）",
+          "sourceRow": 70
+        },
+        {
+          "id": "lesson-10-grammar-2",
+          "pattern": "［場所］に［生き物］があります/います（存在文）",
+          "sourceRow": 71
+        },
+        {
+          "id": "lesson-10-grammar-3",
+          "pattern": "［場所１］の［場所２］に［物/生き物］があります。/います。",
+          "sourceRow": 73
+        },
+        {
+          "id": "lesson-10-grammar-4",
+          "pattern": "［物/生き物］はどこにありますか。/いますか。",
+          "sourceRow": 75
+        },
+        {
+          "id": "lesson-10-grammar-5",
+          "pattern": "［物/生き物］は［場所］にあります。/います。",
+          "sourceRow": 77
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "lesson1",
+  "title": "はじめまして",
+  "grammar": [
+    {
+      "id": "noun-desu",
+      "pattern": "N1 は N2 です",
+      "description": "人や職業などを紹介するときに使います。",
+      "examples": [
+        "わたしは がくせいです。",
+        "わたしは せんせいです。"
+      ]
+    },
+    {
+      "id": "noun-ja-arimasen",
+      "pattern": "N1 は N2 じゃありません",
+      "description": "人や職業などを否定するときに使います。",
+      "examples": [
+        "わたしは がくせいじゃありません。"
+      ]
+    },
+    {
+      "id": "noun-desu-ka",
+      "pattern": "N1 は N2 ですか",
+      "description": "人や職業などをたずねるときに使います。",
+      "examples": [
+        "あなたは がくせいですか。"
+      ]
+    },
+    {
+      "id": "noun-mo",
+      "pattern": "N1 も N2 です",
+      "description": "前に出た内容と同じであることを表します。",
+      "examples": [
+        "わたしも がくせいです。"
+      ]
+    },
+    {
+      "id": "noun-no-noun",
+      "pattern": "N1 の N2",
+      "description": "所属や関係を表します。",
+      "examples": [
+        "わたしは ABC がいしゃの しゃいんです。"
+      ]
+    },
+    {
+      "id": "noun-wa-nan-desu-ka",
+      "pattern": "N1 は 何ですか",
+      "description": "名前や仕事などをたずねるときに使います。",
+      "examples": [
+        "おなまえは 何ですか。",
+        "おしごとは 何ですか。"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "occupation-check",
+      "question": "はじめまして。わたしは HIYOKO です。あなたは がくせいですか。",
+      "choices": [
+        {
+          "label": "はい、がくせいです。",
+          "reply": "そうですか。わたしは せんせいです。",
+          "mood": "praise"
+        },
+        {
+          "label": "いいえ、がくせいじゃありません。",
+          "reply": "そうですか。わたしは せんせいです。",
+          "mood": "thinking"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "question": "おなまえは 何ですか。",
+      "choices": [
+        {
+          "label": "わたしは さくらです。",
+          "reply": "そうですか。わたしは HIYOKO です。",
+          "mood": "praise"
+        },
+        {
+          "label": "わたしは たろうです。",
+          "reply": "そうですか。わたしは HIYOKO です。",
+          "mood": "thinking"
+        }
+      ]
+    },
+    {
+      "id": "occupation",
+      "question": "おしごとは 何ですか。",
+      "choices": [
+        {
+          "label": "わたしは かいしゃいんです。",
+          "reply": "そうですか。わたしは せんせいです。",
+          "mood": "praise"
+        },
+        {
+          "label": "わたしは せんせいです。",
+          "reply": "わたしも せんせいです。",
+          "mood": "thinking"
+        }
+      ]
+    }
+  ]
+}

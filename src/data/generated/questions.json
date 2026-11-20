@@ -1,0 +1,977 @@
+{
+  "level": 1,
+  "world": "Bird House",
+  "sourceFile": "みんなの日本語 第1課〜第10課 質問集.docx",
+  "lessons": [
+    {
+      "lesson": 1,
+      "title": "第1課",
+      "questions": [
+        {
+          "id": "lesson-1-question-1",
+          "text": "しつれいですが、お名前は?",
+          "sourceLine": 3
+        },
+        {
+          "id": "lesson-1-question-2",
+          "text": "しつれいですが、21（30、28、34） 才ですか。",
+          "sourceLine": 5
+        },
+        {
+          "id": "lesson-1-question-3",
+          "text": "~さんは日本人ですか。",
+          "sourceLine": 7
+        },
+        {
+          "id": "lesson-1-question-4",
+          "text": "~さんは エンジニアですか。",
+          "sourceLine": 9
+        },
+        {
+          "id": "lesson-1-question-5",
+          "text": "出身はどちらですか？",
+          "sourceLine": 11
+        },
+        {
+          "id": "lesson-1-question-6",
+          "text": "どこからきましたか。",
+          "sourceLine": 13
+        },
+        {
+          "id": "lesson-1-question-7",
+          "text": "~さんはかんこく (ちゅうごく)のエンジニア（実習生）ですか。",
+          "sourceLine": 15
+        },
+        {
+          "id": "lesson-1-question-8",
+          "text": "~さんは会社員 （銀行員・エンジニア・先生)ですか。",
+          "sourceLine": 17
+        },
+        {
+          "id": "lesson-1-question-9",
+          "text": "あなたはミンさんですか? ... (いいえ、ミンではありません。)",
+          "sourceLine": 19
+        },
+        {
+          "id": "lesson-1-question-10",
+          "text": "あなたはおいくつですか。",
+          "sourceLine": 21
+        },
+        {
+          "id": "lesson-1-question-11",
+          "text": "あのひとは せんせいですか。",
+          "sourceLine": 23
+        },
+        {
+          "id": "lesson-1-question-12",
+          "text": "~せんせいはにほんじんです。〜さんも にほんじんですか。",
+          "sourceLine": 25
+        },
+        {
+          "id": "lesson-1-question-13",
+          "text": "ふるさとはどこですか。",
+          "sourceLine": 27
+        }
+      ]
+    },
+    {
+      "lesson": 2,
+      "title": "第2課",
+      "questions": [
+        {
+          "id": "lesson-2-question-1",
+          "text": "(イラスト： ボールペン、けしゴム、かぎ...) これはなんですか。",
+          "sourceLine": 31
+        },
+        {
+          "id": "lesson-2-question-2",
+          "text": "これはえいごのほんですか。",
+          "sourceLine": 33
+        },
+        {
+          "id": "lesson-2-question-3",
+          "text": "（イラスト）この人はベトナム人ですか。中国人ですか。",
+          "sourceLine": 35
+        },
+        {
+          "id": "lesson-2-question-4",
+          "text": "これはなんのノートですか。",
+          "sourceLine": 37
+        },
+        {
+          "id": "lesson-2-question-5",
+          "text": "そのかばん(テレビ・ノート・ほん)はだれのですか。",
+          "sourceLine": 39
+        },
+        {
+          "id": "lesson-2-question-6",
+          "text": "これはだれのですか。",
+          "sourceLine": 41
+        },
+        {
+          "id": "lesson-2-question-7",
+          "text": "このNは あなたのですか。",
+          "sourceLine": 43
+        },
+        {
+          "id": "lesson-2-question-8",
+          "text": "そのひとは にほんごのがくせいですか。",
+          "sourceLine": 45
+        },
+        {
+          "id": "lesson-2-question-9",
+          "text": "これは せんせい (~さん)のですか。",
+          "sourceLine": 47
+        },
+        {
+          "id": "lesson-2-question-10",
+          "text": "~せんせいのおくにはちゅうごく (かんこく・ベトナム)ですか。",
+          "sourceLine": 49
+        },
+        {
+          "id": "lesson-2-question-11",
+          "text": "~せんせいのおくにはどちらですか。",
+          "sourceLine": 51
+        }
+      ]
+    },
+    {
+      "lesson": 3,
+      "title": "第3課",
+      "questions": [
+        {
+          "id": "lesson-3-question-1",
+          "text": "学校はどちらですか。",
+          "sourceLine": 55
+        },
+        {
+          "id": "lesson-3-question-2",
+          "text": "お手洗いはどちらですか。",
+          "sourceLine": 57
+        },
+        {
+          "id": "lesson-3-question-3",
+          "text": "学校の事務所は３階ですか。",
+          "sourceLine": 59
+        },
+        {
+          "id": "lesson-3-question-4",
+          "text": "トヨタ(Heniken: ハイネケン・ノキア・Điện Quang Bitis Canon Thiên Long )は なんの 会社ですか。",
+          "sourceLine": 61
+        },
+        {
+          "id": "lesson-3-question-5",
+          "text": "この(その・あの)でんわ ( くつ・バイク・N)はどこのですか。",
+          "sourceLine": 63
+        },
+        {
+          "id": "lesson-3-question-6",
+          "text": "あなたの部屋は何階ですか。",
+          "sourceLine": 65
+        },
+        {
+          "id": "lesson-3-question-7",
+          "text": "階段はどこですか。",
+          "sourceLine": 67
+        },
+        {
+          "id": "lesson-3-question-8",
+          "text": "~さんのお国（学校）はどちらですか。",
+          "sourceLine": 69
+        },
+        {
+          "id": "lesson-3-question-9",
+          "text": "Iphone はどこのでんわですか。",
+          "sourceLine": 71
+        },
+        {
+          "id": "lesson-3-question-10",
+          "text": "ふるさとはどちらですか。",
+          "sourceLine": 73
+        },
+        {
+          "id": "lesson-3-question-11",
+          "text": "この(その・あの)電話 (くつ・バイク・フォー・パン)はいくらですか。",
+          "sourceLine": 75
+        },
+        {
+          "id": "lesson-3-question-12",
+          "text": "でんわはどこですか。",
+          "sourceLine": 77
+        },
+        {
+          "id": "lesson-3-question-13",
+          "text": "この(その・あの)電話はどこのですか。",
+          "sourceLine": 79
+        },
+        {
+          "id": "lesson-3-question-14",
+          "text": "~せんせいのお国はどちらですか。",
+          "sourceLine": 81
+        }
+      ]
+    },
+    {
+      "lesson": 4,
+      "title": "第4課",
+      "questions": [
+        {
+          "id": "lesson-4-question-1",
+          "text": "けさ 何時に起きましたか。",
+          "sourceLine": 85
+        },
+        {
+          "id": "lesson-4-question-2",
+          "text": "ゆうべ 11時に寝ましたか?... まいばん 何時に寝ますか。",
+          "sourceLine": 87
+        },
+        {
+          "id": "lesson-4-question-3",
+          "text": "ゆうべ 何時まで 勉強しましたか。",
+          "sourceLine": 89
+        },
+        {
+          "id": "lesson-4-question-4",
+          "text": "けさ 7時10分に起きましたか。",
+          "sourceLine": 91
+        },
+        {
+          "id": "lesson-4-question-5",
+          "text": "学校のきゅうけいは何分ですか。",
+          "sourceLine": 93
+        },
+        {
+          "id": "lesson-4-question-6",
+          "text": "午前のきゅうけいは 何時から 何時までですか。",
+          "sourceLine": 95
+        },
+        {
+          "id": "lesson-4-question-7",
+          "text": "今日（明日・あさって)は何月（何日・何曜日）ですか。",
+          "sourceLine": 97
+        },
+        {
+          "id": "lesson-4-question-8",
+          "text": "日本語の 勉強は 毎日 何時から 何時までですか。",
+          "sourceLine": 99
+        },
+        {
+          "id": "lesson-4-question-9",
+          "text": "昼休みは 11時半から （1時まで）ですか。",
+          "sourceLine": 101
+        },
+        {
+          "id": "lesson-4-question-10",
+          "text": "イラスト：この学校 （本屋・銀行）は何時から 南島ですか。",
+          "sourceLine": 103
+        },
+        {
+          "id": "lesson-4-question-11",
+          "text": "学校の休みは何曜日ですか。",
+          "sourceLine": 105
+        },
+        {
+          "id": "lesson-4-question-12",
+          "text": "学校は4時に終わりますか。",
+          "sourceLine": 107
+        },
+        {
+          "id": "lesson-4-question-13",
+          "text": "まいばん 何時から何時まで 勉強しますか。",
+          "sourceLine": 109
+        },
+        {
+          "id": "lesson-4-question-14",
+          "text": "午前の授業は 12時までですか。",
+          "sourceLine": 111
+        },
+        {
+          "id": "lesson-4-question-15",
+          "text": "銀行は何曜日から 何曜日までですか。",
+          "sourceLine": 113
+        },
+        {
+          "id": "lesson-4-question-16",
+          "text": "日本語の勉強は何曜日から何曜日までですか。",
+          "sourceLine": 115
+        },
+        {
+          "id": "lesson-4-question-17",
+          "text": "午後（午前）の休憩は何時から 何時までですか。",
+          "sourceLine": 117
+        }
+      ]
+    },
+    {
+      "lesson": 5,
+      "title": "第5課",
+      "questions": [
+        {
+          "id": "lesson-5-question-1",
+          "text": "けさ 何時に 教室 来ましたか？ ... 誰と 来ましたか。．．． なんで（何で） 帰りますか。",
+          "sourceLine": 121
+        },
+        {
+          "id": "lesson-5-question-2",
+          "text": "毎日 何時に うちへ 帰りますか?",
+          "sourceLine": 123
+        },
+        {
+          "id": "lesson-5-question-3",
+          "text": "いつ 日本へ行きますか？．．．なんで（何で） 行きますか？．．． 家族と 行きますか。",
+          "sourceLine": 125
+        },
+        {
+          "id": "lesson-5-question-4",
+          "text": "明日 市場へ 行きますか？．．． 明日（週末） どこへ行きますか。",
+          "sourceLine": 127
+        },
+        {
+          "id": "lesson-5-question-5",
+          "text": "今週の日曜日は何日ですか。",
+          "sourceLine": 129
+        },
+        {
+          "id": "lesson-5-question-6",
+          "text": "(~さんの) 誕生日はいつですか。",
+          "sourceLine": 131
+        },
+        {
+          "id": "lesson-5-question-7",
+          "text": "けさ 何時に 教室へ 来ましたか。",
+          "sourceLine": 133
+        },
+        {
+          "id": "lesson-5-question-8",
+          "text": "こんばん きっさてんへ行きますか。",
+          "sourceLine": 135
+        },
+        {
+          "id": "lesson-5-question-9",
+          "text": "いつ ふるさとへ かえりましたか?.．． なんで（何で）（誰と） 帰りましたか。",
+          "sourceLine": 137
+        },
+        {
+          "id": "lesson-5-question-10",
+          "text": "ホーチミン市から ハノイまで 飛行機でいくらですか。",
+          "sourceLine": 139
+        },
+        {
+          "id": "lesson-5-question-11",
+          "text": "ホーチミン市から ふるさとまでいくらですか。",
+          "sourceLine": 141
+        },
+        {
+          "id": "lesson-5-question-12",
+          "text": "いつも だれと (なんで) 学校へ来ますか。",
+          "sourceLine": 143
+        },
+        {
+          "id": "lesson-5-question-13",
+          "text": "ゆうべどこへ行きましたか。",
+          "sourceLine": 145
+        },
+        {
+          "id": "lesson-5-question-14",
+          "text": "毎週 土曜日にふるさとへ帰りますか。",
+          "sourceLine": 147
+        },
+        {
+          "id": "lesson-5-question-15",
+          "text": "( >> はい なんでかえりますか。)",
+          "sourceLine": 149
+        },
+        {
+          "id": "lesson-5-question-16",
+          "text": "来週の 月曜日 （ 土曜日）は何日ですか。",
+          "sourceLine": 151
+        },
+        {
+          "id": "lesson-5-question-17",
+          "text": "毎日なんで（何時に・誰と） ご飯の店へ 行きますか。",
+          "sourceLine": 153
+        },
+        {
+          "id": "lesson-5-question-18",
+          "text": "きのう 銀行へ行きましたか？ ．．． （＞＞ いいえ：どこへ行きましたか。）",
+          "sourceLine": 155
+        },
+        {
+          "id": "lesson-5-question-19",
+          "text": "今月 （来月）は何月ですか。",
+          "sourceLine": 157
+        },
+        {
+          "id": "lesson-5-question-20",
+          "text": "バイクタクシーで スーパー （銀行）までいくらですか。",
+          "sourceLine": 159
+        }
+      ]
+    },
+    {
+      "lesson": 6,
+      "title": "第6課",
+      "questions": [
+        {
+          "id": "lesson-6-question-1",
+          "text": "けさ 何を食べましたか？ ．．． ミルクを 飲みましたか。",
+          "sourceLine": 163
+        },
+        {
+          "id": "lesson-6-question-2",
+          "text": "毎日学校で何を 勉強しますか。",
+          "sourceLine": 165
+        },
+        {
+          "id": "lesson-6-question-3",
+          "text": "ゆうべ なにをしましたか?... なにを たべましたか。",
+          "sourceLine": 167
+        },
+        {
+          "id": "lesson-6-question-4",
+          "text": "日曜日にいつも なにをしますか? ... 一緒にきっさてんへいきませんか。",
+          "sourceLine": 169
+        },
+        {
+          "id": "lesson-6-question-5",
+          "text": "時々ビールを飲みますか。（はい： 誰と飲みますか。）",
+          "sourceLine": 171
+        },
+        {
+          "id": "lesson-6-question-6",
+          "text": "毎日 家族に会いますか。(いいえ：いつ 家族に会いましたか。)",
+          "sourceLine": 173
+        },
+        {
+          "id": "lesson-6-question-7",
+          "text": "ひるやすみに(きゅうけいに・しゅうまつ) いつも なにをしますか。",
+          "sourceLine": 175
+        },
+        {
+          "id": "lesson-6-question-8",
+          "text": "いつもどこで晩御飯をたべますか?..今晚一緒に晩御飯を食べませんか。",
+          "sourceLine": 177
+        },
+        {
+          "id": "lesson-6-question-9",
+          "text": "けさ 何を食べましたか？．．． 朝ごはんは いくらですか。",
+          "sourceLine": 179
+        },
+        {
+          "id": "lesson-6-question-10",
+          "text": "どこで水を買いましたか？．．． この水は いくらですか。",
+          "sourceLine": 181
+        },
+        {
+          "id": "lesson-6-question-11",
+          "text": "休憩に 一緒に 写真を撮りませんか。",
+          "sourceLine": 183
+        },
+        {
+          "id": "lesson-6-question-12",
+          "text": "毎晩 テレビを見ますか？．．．（毎日 新聞を読みますか。）",
+          "sourceLine": 185
+        },
+        {
+          "id": "lesson-6-question-13",
+          "text": "毎晩 どこで宿題をしますか？ 何時から何時までしますか。",
+          "sourceLine": 187
+        },
+        {
+          "id": "lesson-6-question-14",
+          "text": "週末 一緒にカラオケをしませんか？．． （飲みに行きませんか。）",
+          "sourceLine": 189
+        },
+        {
+          "id": "lesson-6-question-15",
+          "text": "毎日 教室を掃除しますか。",
+          "sourceLine": 191
+        },
+        {
+          "id": "lesson-6-question-16",
+          "text": "毎朝体操をしますか。",
+          "sourceLine": 193
+        },
+        {
+          "id": "lesson-6-question-17",
+          "text": "初めてどこで 恋人に会いましたか。",
+          "sourceLine": 195
+        },
+        {
+          "id": "lesson-6-question-18",
+          "text": "どこで 果物を買いますか？ ... 毎日果物を食べますか。",
+          "sourceLine": 197
+        },
+        {
+          "id": "lesson-6-question-19",
+          "text": "いつ 家族に会いましたか?… どこで会いましたか。",
+          "sourceLine": 199
+        },
+        {
+          "id": "lesson-6-question-20",
+          "text": "ときどき スーパーへ 行きますか? ... スーパーで何を買いますか。",
+          "sourceLine": 201
+        },
+        {
+          "id": "lesson-6-question-21",
+          "text": "土曜日に 一緒に田舎へ 帰りませんか。",
+          "sourceLine": 203
+        }
+      ]
+    },
+    {
+      "lesson": 7,
+      "title": "第7課",
+      "questions": [
+        {
+          "id": "lesson-7-question-1",
+          "text": "誰に 日本語を習いますか。",
+          "sourceLine": 207
+        },
+        {
+          "id": "lesson-7-question-2",
+          "text": "去年の誕生日に何をもらいましたか。",
+          "sourceLine": 209
+        },
+        {
+          "id": "lesson-7-question-3",
+          "text": "去年の誕生日に誰にプレゼントをもらいましたか。",
+          "sourceLine": 211
+        },
+        {
+          "id": "lesson-7-question-4",
+          "text": "お母さん (お父さん)の誕生日はいつですか? ... 去年何をあげましたか。",
+          "sourceLine": 213
+        },
+        {
+          "id": "lesson-7-question-5",
+          "text": "カメラで 写真を撮りますか？ ．．． （スマホで 音楽を聴きますか。)",
+          "sourceLine": 215
+        },
+        {
+          "id": "lesson-7-question-6",
+          "text": "第何課まで(どこまで) 勉強しましたか。",
+          "sourceLine": 217
+        },
+        {
+          "id": "lesson-7-question-7",
+          "text": "スマホで 映画を見ますか？ ．．． いつも どこで 映画を見ますか。",
+          "sourceLine": 219
+        },
+        {
+          "id": "lesson-7-question-8",
+          "text": "去年のクリスマスに 友達にカードを上げましたか。",
+          "sourceLine": 221
+        },
+        {
+          "id": "lesson-7-question-9",
+          "text": "先月 家族にお金をもらいましたか。(はい: いくらもらいましたか。)",
+          "sourceLine": 223
+        },
+        {
+          "id": "lesson-7-question-10",
+          "text": "(男) 女の友達の誕生日に何をあげますか。",
+          "sourceLine": 225
+        },
+        {
+          "id": "lesson-7-question-11",
+          "text": "もう漢字を勉強しましたか? ... (はい:いつ 勉強しましたか。)",
+          "sourceLine": 227
+        },
+        {
+          "id": "lesson-7-question-12",
+          "text": "「ごめんなさい」は英語で何ですか。「Good night」は日本語で何ですか。",
+          "sourceLine": 229
+        },
+        {
+          "id": "lesson-7-question-13",
+          "text": "先週 友達にお金を借りましたか。",
+          "sourceLine": 231
+        },
+        {
+          "id": "lesson-7-question-14",
+          "text": "何で フォー (バンセオ・ごはん)を食べますか。(何で 掃除しますか。)",
+          "sourceLine": 233
+        },
+        {
+          "id": "lesson-7-question-15",
+          "text": "もう 6課の宿題をしましたか？... (はい>>: いつ しましたか。)",
+          "sourceLine": 235
+        },
+        {
+          "id": "lesson-7-question-16",
+          "text": "ボールペンで何を書きますか？",
+          "sourceLine": 237
+        },
+        {
+          "id": "lesson-7-question-17",
+          "text": "何で日本語を書きますか。",
+          "sourceLine": 239
+        },
+        {
+          "id": "lesson-7-question-18",
+          "text": "もう 今日の 新聞を読みましたか？．．． よく新聞を買いますか。",
+          "sourceLine": 241
+        },
+        {
+          "id": "lesson-7-question-19",
+          "text": "電話で 写真を撮りますか？．．． 電話で ニュースを読みますか。",
+          "sourceLine": 243
+        },
+        {
+          "id": "lesson-7-question-20",
+          "text": "何で 紙（肉）を切りますか？．．． いつ髪を切りましたか。",
+          "sourceLine": 245
+        },
+        {
+          "id": "lesson-7-question-21",
+          "text": "何で 昼ご飯を食べますか？．．． どこで食べますか。",
+          "sourceLine": 247
+        }
+      ]
+    },
+    {
+      "lesson": 8,
+      "title": "第8課",
+      "questions": [
+        {
+          "id": "lesson-8-question-1",
+          "text": "日本語は易しいですか？．．． ～先生は優しい人ですか。",
+          "sourceLine": 251
+        },
+        {
+          "id": "lesson-8-question-2",
+          "text": "日本語の勉強はどうですか。",
+          "sourceLine": 253
+        },
+        {
+          "id": "lesson-8-question-3",
+          "text": "今晩 暇ですか？．．． （はい： 一緒にミルクティーを 飲みませんか。）",
+          "sourceLine": 255
+        },
+        {
+          "id": "lesson-8-question-4",
+          "text": "（いいえ： 何をしますか。）",
+          "sourceLine": 257
+        },
+        {
+          "id": "lesson-8-question-5",
+          "text": "~さんの電話 （バイク・時計）はどうですか。",
+          "sourceLine": 259
+        },
+        {
+          "id": "lesson-8-question-6",
+          "text": "中国のバイクはいいですか？．．． 中国の電話は どうですか。",
+          "sourceLine": 261
+        },
+        {
+          "id": "lesson-8-question-7",
+          "text": "～さんの部屋 （トイレ）はきれいですか。",
+          "sourceLine": 263
+        },
+        {
+          "id": "lesson-8-question-8",
+          "text": "学校のトイレはどうですか。",
+          "sourceLine": 265
+        },
+        {
+          "id": "lesson-8-question-9",
+          "text": "店のご飯はどうですか。(レストランのごはんはどうですか。)",
+          "sourceLine": 267
+        },
+        {
+          "id": "lesson-8-question-10",
+          "text": "今晩は 暇ですか？．．． （いいえ ＞ 何をしますか。）",
+          "sourceLine": 269
+        },
+        {
+          "id": "lesson-8-question-11",
+          "text": "ベトナムの 映画は面白いですか？．．． よく映画を見ますか。",
+          "sourceLine": 271
+        },
+        {
+          "id": "lesson-8-question-12",
+          "text": "ホーチミン市はどんな町ですか？．．． ハノイは静かな町ですか。",
+          "sourceLine": 273
+        },
+        {
+          "id": "lesson-8-question-13",
+          "text": "ふるさとは にぎやかな ところですか。",
+          "sourceLine": 275
+        },
+        {
+          "id": "lesson-8-question-14",
+          "text": "ベトナムで 有名なところはどこですか？．．． もうそこへ行きましたか。",
+          "sourceLine": 277
+        },
+        {
+          "id": "lesson-8-question-15",
+          "text": "もう学校の生活に慣れましたか。",
+          "sourceLine": 279
+        },
+        {
+          "id": "lesson-8-question-16",
+          "text": "学校はどんな学校ですか？．． 初めて いつ学校へ来ましたか。",
+          "sourceLine": 281
+        },
+        {
+          "id": "lesson-8-question-17",
+          "text": "お母さん（お父さん・クラス長）はどんな人ですか。",
+          "sourceLine": 283
+        },
+        {
+          "id": "lesson-8-question-18",
+          "text": "新しい Iphoneは 安い電話ですか。",
+          "sourceLine": 285
+        },
+        {
+          "id": "lesson-8-question-19",
+          "text": "桜はどんな花ですか。",
+          "sourceLine": 287
+        },
+        {
+          "id": "lesson-8-question-20",
+          "text": "ダラットは　大きい街ですか。",
+          "sourceLine": 289
+        },
+        {
+          "id": "lesson-8-question-21",
+          "text": "～さんの うちは ちいさい (あたらしい)ですか。",
+          "sourceLine": 291
+        }
+      ]
+    },
+    {
+      "lesson": 9,
+      "title": "第9課",
+      "questions": [
+        {
+          "id": "lesson-9-question-1",
+          "text": "日本語が 上手ですか。",
+          "sourceLine": 295
+        },
+        {
+          "id": "lesson-9-question-2",
+          "text": "カラオケ (サッカー) が好きですか？．．. ときどき カラオケをしますか。",
+          "sourceLine": 297
+        },
+        {
+          "id": "lesson-9-question-3",
+          "text": "どんなスポーツ （料理・飲み物・果物）が好きですか。",
+          "sourceLine": 299
+        },
+        {
+          "id": "lesson-9-question-4",
+          "text": "漢字 （ 中国語）がわかりますか。",
+          "sourceLine": 301
+        },
+        {
+          "id": "lesson-9-question-5",
+          "text": "今晩は約束がありますか。（はい： 誰に会いますか。）",
+          "sourceLine": 303
+        },
+        {
+          "id": "lesson-9-question-6",
+          "text": "～さんのうちは 自転車 （ 車・カメラ・バイク）がありますか。",
+          "sourceLine": 305
+        },
+        {
+          "id": "lesson-9-question-7",
+          "text": "どうして 日本語を勉強しますか。",
+          "sourceLine": 307
+        },
+        {
+          "id": "lesson-9-question-8",
+          "text": "どうしてテレビを見ませんか。",
+          "sourceLine": 309
+        },
+        {
+          "id": "lesson-9-question-9",
+          "text": "どうして 車を買いませんか。",
+          "sourceLine": 311
+        },
+        {
+          "id": "lesson-9-question-10",
+          "text": "どうして 毎日 家へ 帰りませんか。",
+          "sourceLine": 313
+        },
+        {
+          "id": "lesson-9-question-11",
+          "text": "今晩 宿題がたくさんありますか。",
+          "sourceLine": 315
+        },
+        {
+          "id": "lesson-9-question-12",
+          "text": "毎晩 何時から 何時まで 宿題をしますか。",
+          "sourceLine": 317
+        },
+        {
+          "id": "lesson-9-question-13",
+          "text": "今 お金がいくらありますか。",
+          "sourceLine": 319
+        },
+        {
+          "id": "lesson-9-question-14",
+          "text": "お父さんは 料理が上手ですか。",
+          "sourceLine": 321
+        },
+        {
+          "id": "lesson-9-question-15",
+          "text": "お父さんは ハンサムな人ですか。",
+          "sourceLine": 323
+        },
+        {
+          "id": "lesson-9-question-16",
+          "text": "Bà Đen 山 は高い山ですか。(いいえ)",
+          "sourceLine": 325
+        },
+        {
+          "id": "lesson-9-question-17",
+          "text": "学校の先生たちはどんな人ですか。",
+          "sourceLine": 327
+        },
+        {
+          "id": "lesson-9-question-18",
+          "text": "誰に漢字を習いますか。",
+          "sourceLine": 329
+        },
+        {
+          "id": "lesson-9-question-19",
+          "text": "どうして 毎日新聞を 読みませんか？ よく新聞を買いますか。",
+          "sourceLine": 331
+        },
+        {
+          "id": "lesson-9-question-20",
+          "text": "ベトナムは 大きい国ですか。",
+          "sourceLine": 333
+        },
+        {
+          "id": "lesson-9-question-21",
+          "text": "ホーチミン市は 静かな町ですか？．．．ホーチミン市が好きですか。",
+          "sourceLine": 335
+        },
+        {
+          "id": "lesson-9-question-22",
+          "text": "中国は小さい国ですか？．．． どんな国ですか。",
+          "sourceLine": 337
+        },
+        {
+          "id": "lesson-9-question-23",
+          "text": "学校の先生は面白い人ですか。",
+          "sourceLine": 339
+        }
+      ]
+    },
+    {
+      "lesson": 10,
+      "title": "第10課",
+      "questions": [
+        {
+          "id": "lesson-10-question-1",
+          "text": "教室で～さんの前（後ろ・右・左）に誰がいますか。",
+          "sourceLine": 343
+        },
+        {
+          "id": "lesson-10-question-2",
+          "text": "～さんの部屋に何がありますか。",
+          "sourceLine": 345
+        },
+        {
+          "id": "lesson-10-question-3",
+          "text": "教室に何がありますか？．．． 教室に 日本人がいますか。",
+          "sourceLine": 347
+        },
+        {
+          "id": "lesson-10-question-4",
+          "text": "近くにおいしい 店 （パン屋・フォーの店）がありますか。",
+          "sourceLine": 349
+        },
+        {
+          "id": "lesson-10-question-5",
+          "text": "学校の前（隣）に何がありますか。",
+          "sourceLine": 351
+        },
+        {
+          "id": "lesson-10-question-6",
+          "text": "先生の机の上に パソコンが ありますか。",
+          "sourceLine": 353
+        },
+        {
+          "id": "lesson-10-question-7",
+          "text": "学校に 猫がいますか？ ．．． 学校に何がいますか。",
+          "sourceLine": 355
+        },
+        {
+          "id": "lesson-10-question-8",
+          "text": "家に何がいますか。",
+          "sourceLine": 357
+        },
+        {
+          "id": "lesson-10-question-9",
+          "text": "～さんの 電話はどこにありますか。",
+          "sourceLine": 359
+        },
+        {
+          "id": "lesson-10-question-10",
+          "text": "教室 （学校）に日本人の 先生がいますか。",
+          "sourceLine": 361
+        },
+        {
+          "id": "lesson-10-question-11",
+          "text": "学校に 日本人の先生が何人いますか。",
+          "sourceLine": 363
+        },
+        {
+          "id": "lesson-10-question-12",
+          "text": "学校に クラスがいくつありますか。",
+          "sourceLine": 365
+        },
+        {
+          "id": "lesson-10-question-13",
+          "text": "恋人がいますか？．．． （はい） 恋人はどんな人ですか。 （いいえ） どんな人が好きですか。",
+          "sourceLine": 367
+        },
+        {
+          "id": "lesson-10-question-14",
+          "text": "市場は近くにありますか。",
+          "sourceLine": 369
+        },
+        {
+          "id": "lesson-10-question-15",
+          "text": "～さんのポケットの中に 何がありますか。",
+          "sourceLine": 371
+        },
+        {
+          "id": "lesson-10-question-16",
+          "text": "寮の部屋に実習生が何人いますか。",
+          "sourceLine": 373
+        },
+        {
+          "id": "lesson-10-question-17",
+          "text": "寮の部屋に 冷蔵庫がありますか。",
+          "sourceLine": 375
+        },
+        {
+          "id": "lesson-10-question-18",
+          "text": "冷蔵庫はどこにありますか。",
+          "sourceLine": 377
+        },
+        {
+          "id": "lesson-10-question-19",
+          "text": "机の中になにがありますか。",
+          "sourceLine": 379
+        },
+        {
+          "id": "lesson-10-question-20",
+          "text": "教室の外にだれがいますか。",
+          "sourceLine": 381
+        },
+        {
+          "id": "lesson-10-question-21",
+          "text": "ごはんの店はどこにありますか。",
+          "sourceLine": 383
+        }
+      ]
+    }
+  ]
+}
