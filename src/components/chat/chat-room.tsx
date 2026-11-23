@@ -1527,7 +1527,7 @@ mediaRecorder.start();
               >
                 ✨
               </span>
-              <div className="flex h-[145px] w-[130px] items-end justify-center overflow-visible sm:h-[205px] sm:w-[185px] md:h-[260px] md:w-[230px]">
+              <div className="flex h-[220px] w-[220px] items-end justify-center overflow-visible sm:h-[280px] sm:w-[280px] md:h-[360px] md:w-[360px]">
                 <HiyokoTeacher
                   mood={hiyokoMood}
                   className="scale-[0.68] origin-bottom sm:scale-[0.9] md:scale-100"
