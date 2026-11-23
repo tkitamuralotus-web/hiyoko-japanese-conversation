@@ -12,6 +12,7 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@google/genai": "^3.5.0",
+    "@splinetool/react-spline": "^4.2.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "firebase": "^13.3.0",
