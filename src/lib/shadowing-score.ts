@@ -20,12 +20,6 @@ export function calculateReproductionScore(
 ): number {
   const expected = normalizeJapanese(reference);
   const spoken = normalizeJapanese(transcript);
-  console.log("再現率チェック", {
-  reference,
-  transcript,
-  expected,
-  spoken,
-});
   const maxLength = Math.max(expected.length, spoken.length);
   if (maxLength === 0) return 0;
 
