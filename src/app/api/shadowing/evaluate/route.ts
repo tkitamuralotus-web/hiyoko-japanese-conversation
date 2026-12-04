@@ -2,6 +2,43 @@ import { GoogleGenAI } from "@google/genai";
 
 export const runtime = "nodejs";
 
+async function retryGeminiRequest<T>(
+  operation: () => Promise<T>,
+): Promise<T> {
+  const delays = [1000, 2000];
+
+  for (
+    let attempt = 0;
+    attempt <= delays.length;
+    attempt += 1
+  ) {
+    try {
+      return await operation();
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message.toLowerCase()
+          : "";
+
+      const retryable =
+        message.includes("503") ||
+        message.includes("429") ||
+        message.includes("high demand") ||
+        message.includes("unavailable");
+
+      if (!retryable || attempt === delays.length) {
+        throw error;
+      }
+
+      await new Promise<void>((resolve) => {
+        setTimeout(resolve, delays[attempt]);
+      });
+    }
+  }
+
+  throw new Error("Gemini request failed.");
+}
+
 export async function POST(request: Request) {
   try {
     const apiKey = process.env.GEMINI_API_KEY;
@@ -18,6 +55,19 @@ export async function POST(request: Request) {
     const audio = formData.get("audio");
     const targetSentence = formData.get("targetSentence");
     const transcript = formData.get("transcript");
+    const language = formData.get("language");
+    const feedbackLanguageInstruction =
+  language === "vi"
+    ? [
+        "重要: feedbackJaの値は必ずベトナム語だけで書いてください。",
+        "日本語の文章をfeedbackJaに含めないでください。",
+        "初心者にも分かりやすい、短く自然なベトナム語のアドバイスにしてください。",
+        "例: Phát âm của bạn rất rõ ràng. Hãy tiếp tục luyện tập nhé!",
+      ].join("\n")
+    : [
+        "feedbackJaの値は日本語で書いてください。",
+        "初級学習者向けの短く分かりやすいアドバイスにしてください。",
+      ].join("\n");
 
     if (!(audio instanceof File)) {
       return Response.json(
@@ -50,7 +100,8 @@ export async function POST(request: Request) {
       },
     });
 
-    const interaction = await client.interactions.create({
+    const interaction = await retryGeminiRequest(() =>
+  client.interactions.create({
       model: "gemini-3.8-flash",
       input: [
         {
@@ -76,7 +127,7 @@ ${transcript}
 
 reproductionScoreは、漢字とひらがなの表記差を無視し、読み方と内容の一致度を0から100で評価してください。
 各点数は0から100の整数です。
-feedbackJaは初級学習者向けの短い日本語にしてください。
+${feedbackLanguageInstruction}
           `.trim(),
         },
         {
@@ -85,7 +136,8 @@ feedbackJaは初級学習者向けの短い日本語にしてください。
           mime_type: uploadedFile.mimeType,
         },
       ],
-    });
+      }),
+);
 
     const outputText = interaction.output_text?.trim();
 

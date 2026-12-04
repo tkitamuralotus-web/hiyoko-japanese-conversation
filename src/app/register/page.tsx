@@ -8,10 +8,15 @@ export const metadata: Metadata = {
 };
 
 export default function RegisterPage() {
-  return (
-    <main className="flex min-h-svh flex-col lg:flex-row">
+return (
+  <main className="relative min-h-svh overflow-hidden">
+    <div className="absolute inset-0">
       <HeroPanel />
+    </div>
+
+    <div className="relative z-10 flex min-h-svh items-center justify-center px-4 py-8 lg:justify-end lg:px-16">
       <RegisterCard />
-    </main>
-  );
+    </div>
+  </main>
+);
 }

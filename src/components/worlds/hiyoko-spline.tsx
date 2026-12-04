@@ -16,7 +16,7 @@ export function HiyokoSpline({
     >
       <Spline
   scene="https://prod.spline.design/6dnvcMUYbnaSlDV0/scene.splinecode"
-  className="h-full w-full"
+  className="h-full w-full pointer-events-none"
 />
     </div>
   );

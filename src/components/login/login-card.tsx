@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import {
@@ -16,8 +15,39 @@ import { getFirebaseAuth } from "@/lib/firebase";
 import { LoginForm } from "./login-form";
 import { SocialLoginButtons } from "./social-login-buttons";
 import type { LoginMethod } from "./login-types";
+import { useLanguage } from "@/components/language-provider";
+
 
 export function LoginCard() {
+  const { language } = useLanguage();
+  const text =
+  language === "vi"
+    ? {
+        title: "Đăng nhập",
+        subtitle: "Chào mừng bạn quay trở lại",
+        email: "Địa chỉ email",
+        emailPlaceholder: "Nhập địa chỉ email",
+        password: "Mật khẩu",
+        passwordPlaceholder: "Nhập mật khẩu",
+        forgotPassword: "Quên mật khẩu?",
+        login: "Đăng nhập",
+        loggingIn: "Đang đăng nhập...",
+        firstTime: "Lần đầu sử dụng?",
+        register: "Đăng ký tài khoản",
+      }
+    : {
+        title: "ログイン",
+        subtitle: "おかえりなさい",
+        email: "メールアドレス",
+        emailPlaceholder: "メールアドレスを入力",
+        password: "パスワード",
+        passwordPlaceholder: "パスワードを入力",
+        forgotPassword: "パスワードを忘れた方はこちら",
+        login: "ログイン",
+        loggingIn: "ログイン中...",
+        firstTime: "初めてご利用の方は",
+        register: "新規登録",
+      };
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState<LoginMethod>(null);
@@ -37,12 +67,20 @@ export function LoginCard() {
     setStatusMessage("");
 
     try {
-      await signInWithEmailAndPassword(
-        getFirebaseAuth(),
-        email.trim(),
-        password,
-      );
-      router.push("/levels");
+      const credential = await signInWithEmailAndPassword(
+  getFirebaseAuth(),
+  email.trim(),
+  password,
+);
+
+const tokenResult =
+  await credential.user.getIdTokenResult(true);
+
+if (tokenResult.claims.admin === true) {
+  router.replace("/admin");
+} else {
+  router.replace("/levels");
+}
     } catch (error) {
       setErrorMessage(getAuthErrorMessage(error));
     } finally {
@@ -89,21 +127,16 @@ export function LoginCard() {
   }
 
   return (
-    <section className="relative isolate flex min-h-[58svh] flex-1 items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_85%_90%,#ffe8a0_0%,transparent_38%),linear-gradient(145deg,#55b5f0_0%,#8dd3f7_52%,#d1efff_100%)] px-5 py-8 lg:min-h-svh lg:w-[40%] lg:flex-none lg:bg-[#55b6f1]">
-      <div className="login-speckles pointer-events-none absolute inset-0 opacity-80" />
-      <div className="pointer-events-none absolute -bottom-28 -right-20 size-72 rounded-full bg-[#ffdc7e]/65 blur-3xl" />
-      <div className="pointer-events-none absolute -left-24 top-16 size-64 rounded-full bg-white/35 blur-3xl" />
-      <div className="absolute inset-0 -z-10 hidden lg:block">
-        <ImageBackground />
-      </div>
+    <section className="relative isolate flex min-h-[58svh] flex-1 items-center justify-center overflow-visible bg-transparent px-5 py-8 lg:min-h-svh lg:w-[40%] lg:flex-none">
 
-      <div className="relative w-full max-w-[390px] rounded-[30px] border border-white/80 bg-[#f7fbff]/95 px-6 py-7 shadow-[0_24px_70px_rgba(27,76,124,0.28),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-2xl sm:px-8 sm:py-8 lg:max-w-[420px] lg:px-12 lg:flex lg:min-h-[81svh] lg:flex-col lg:justify-center">
+      <div className="relative w-full max-w-[390px] rounded-[30px] border border-white/80 bg-white/10 backdrop-blur-md/95 px-6 py-7 shadow-[0_24px_70px_rgba(27,76,124,0.28),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-2xl sm:px-8 sm:py-8 lg:max-w-[420px] lg:px-12 lg:flex lg:min-h-[81svh] lg:flex-col lg:justify-center">
         <header className="mb-5 text-center">
           <p className="text-[17px] font-bold tracking-[0.12em] text-[#45617d]">
             ようこそ！
           </p>
           <h2 className="mt-0.5 text-[30px] font-black tracking-[0.1em] text-[#283c55] [text-shadow:0_2px_0_rgba(255,255,255,0.85)]">
-            ログイン
+            {text.title}
+
           </h2>
         </header>
 
@@ -113,6 +146,7 @@ export function LoginCard() {
           onSubmit={handleEmailLogin}
           onPasswordReset={handlePasswordReset}
           busy={busy}
+          text={text}
         />
 
         {errorMessage ? (
@@ -132,38 +166,16 @@ export function LoginCard() {
           </p>
         ) : null}
 
-        <div className="mt-5">
-          <p className="mb-3 text-center text-xs font-medium tracking-wide text-[#62788f]">
-            またはSNSアカウントでログイン
-          </p>
-          <SocialLoginButtons
-            disabled={busy !== null}
-            onGoogle={() => void handleSocialLogin("google")}
-            onFacebook={() => void handleSocialLogin("facebook")}
-          />
-        </div>
         <p className="mt-5 text-center text-sm text-[#62788f]">
-          初めてご利用の方は{" "}
+          {text.subtitle}{" "}
           <Link
             href="/register"
             className="font-bold text-sky-800 underline decoration-sky-400 underline-offset-2 transition hover:text-sky-950"
           >
-            新規登録
+            {text.register}
           </Link>
         </p>
       </div>
     </section>
-  );
-}
-
-function ImageBackground() {
-  return (
-    <Image
-      src="/images/login-reference.png"
-      alt=""
-      fill
-      sizes="40vw"
-      className="object-cover object-right"
-    />
   );
 }

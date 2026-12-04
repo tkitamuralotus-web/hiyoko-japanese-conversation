@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import questionsData from "@/data/generated/questions.json";
 import { buildHiyokoSystemPrompt } from "@/lib/prompts/hiyoko";
 
 type ChatMode = "conversation" | "shadowing";
@@ -13,6 +12,7 @@ type ChatMessage = {
 type ChatRequest = {
   message: string;
   mode: ChatMode;
+  level: 1 | 2;
   messages?: ChatMessage[];
 };
 
@@ -20,8 +20,7 @@ const MAX_MESSAGE_LENGTH = 2000;
 const MAX_HISTORY_CHARACTERS = 100000;
 const MAX_CONTEXT_MESSAGES = 20;
 const MAX_CONTEXT_CHARACTERS = 12000;
-const questionPool = questionsData.lessons.flatMap((lesson) => lesson.questions);
-const MAX_CONVERSATION_MESSAGES = questionPool.length * 2 + 2;
+const MAX_CONVERSATION_MESSAGES = 100;
 const GEMINI_URL =
   "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
   
@@ -65,13 +64,15 @@ function parseChatRequest(value: unknown): ChatRequest | null {
 
   const request = value as Record<string, unknown>;
   if (
-    typeof request.message !== "string" ||
-    request.message.trim().length === 0 ||
-    request.message.length > MAX_MESSAGE_LENGTH ||
-    (request.mode !== "conversation" && request.mode !== "shadowing")
-  ) {
-    return null;
-  }
+  typeof request.message !== "string" ||
+  request.message.trim().length === 0 ||
+  request.message.length > MAX_MESSAGE_LENGTH ||
+  (request.mode !== "conversation" &&
+    request.mode !== "shadowing") ||
+  (request.level !== 1 && request.level !== 2)
+) {
+  return null;
+}
 
   let messages: ChatMessage[] | undefined;
   if (request.messages !== undefined) {
@@ -84,10 +85,11 @@ function parseChatRequest(value: unknown): ChatRequest | null {
   }
 
   return {
-    message: request.message,
-    mode: request.mode,
-    messages,
-  };
+  message: request.message,
+  mode: request.mode,
+  level: request.level,
+  messages,
+};
 }
 
 function getContextMessages(request: ChatRequest): ChatMessage[] {
@@ -120,26 +122,6 @@ function normalizeText(text: string): string {
     .normalize("NFKC")
     .replace(/[\s?？。!！、,，.．]/gu, "")
     .toLowerCase();
-}
-
-function normalizeQuestion(text: string): string {
-  return normalizeText(firstQuestionSentence(text));
-}
-
-function selectNextQuestion(messages: ChatMessage[]): string | null {
-  const assistantMessages = messages
-    .filter((message) => message.role === "assistant")
-    .map((message) => normalizeText(message.text));
-
-  const nextQuestion = questionPool.find((question) => {
-    const key = normalizeQuestion(question.text);
-    return (
-      key.length > 0 &&
-      !assistantMessages.some((message) => message.includes(key))
-    );
-  });
-
-  return nextQuestion ? firstQuestionSentence(nextQuestion.text) : null;
 }
 
 type GeminiFeedback = {
@@ -180,17 +162,14 @@ function extractFeedback(value: unknown): GeminiFeedback | null {
 }
 
 function limitFeedback(feedback: GeminiFeedback): string {
-  let text = feedback.feedback.trim().split(/\r?\n/u, 1)[0].trim();
+  let text = feedback.feedback.trim();
   const questionEnd = text.search(/[?？]/u);
   if (questionEnd >= 0) text = text.slice(0, questionEnd).trim();
 
-  const sentenceEnd = text.search(/[。.!！]/u);
-  if (sentenceEnd >= 0) text = text.slice(0, sentenceEnd + 1).trim();
-  text = Array.from(text).slice(0, 160).join("");
+  text = Array.from(text).slice(0, 400).join("");
 
   const praisePattern =
     /いいですね|すばらしい|素晴らしい|よくできました|正解です|đúng rồi|giỏi|rất tốt|tốt lắm|xuất sắc|\b(?:good job|great job|well done|excellent|nice work)\b/iu;
-  if (/[\u3040-\u30ff\u3400-\u9fff]/u.test(text)) return "";
   if (!feedback.isCorrect && praisePattern.test(text)) return "";
 
   return text;
@@ -227,10 +206,6 @@ export async function POST(request: Request) {
     { role: "user" as const, text: chatRequest.message },
   ];
   const history = getContextMessages(chatRequest);
-  const nextQuestion =
-    chatRequest.mode === "conversation"
-      ? selectNextQuestion(allMessages)
-      : null;
   let geminiResponse: Response;
   try {
     geminiResponse = await fetch(GEMINI_URL, {
@@ -241,7 +216,14 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         systemInstruction: {
-          parts: [{ text: buildHiyokoSystemPrompt(chatRequest.mode) }],
+          parts: [
+  {
+    text: buildHiyokoSystemPrompt(
+      chatRequest.mode,
+      chatRequest.level,
+    ),
+  },
+],
         },
         contents: history.map((message) => ({
           role: message.role === "assistant" ? "model" : "user",
@@ -301,7 +283,7 @@ export async function POST(request: Request) {
   }
 
   const safeFeedback = limitFeedback(feedback);
-  const reply = [safeFeedback, nextQuestion].filter(Boolean).join("\n");
+  const reply = safeFeedback;
   if (!reply) {
     return NextResponse.json(
       { error: "出題できる未使用の質問がなく、応答を生成できませんでした。" },

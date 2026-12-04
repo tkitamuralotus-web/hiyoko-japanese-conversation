@@ -32,7 +32,7 @@ export function CharacterImage({
   className?: string;
   placeholderClassName?: string;
 }) {
-  const [imageUnavailable, setImageUnavailable] = useState(true);
+  const [imageUnavailable, setImageUnavailable] = useState(false);
   const asset = characterAssets[character];
 
   if (imageUnavailable) {

@@ -4,7 +4,7 @@ export function HeroPanel() {
   return (
     <section
       aria-label="HIYOKO先生の日本語会話教室"
-      className="relative min-h-[42svh] overflow-hidden bg-[#ffe9a8] lg:min-h-svh lg:w-[60%] lg:flex-none"
+      className="relative h-full min-h-svh w-full overflow-hidden bg-[#ffe9a8]"
     >
       <Image
         src="/images/login-classroom.gif"
@@ -13,7 +13,7 @@ export function HeroPanel() {
         priority
         unoptimized
         sizes="(min-width: 1024px) 60vw, 100vw"
-        className="object-contain object-center"
+        className="object-cover object-center"
       />
 
       <h1 className="sr-only">

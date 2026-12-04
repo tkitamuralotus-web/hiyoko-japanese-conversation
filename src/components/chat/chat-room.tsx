@@ -31,16 +31,20 @@ import {
   query,
   serverTimestamp,
   updateDoc,
+  where,
 } from "firebase/firestore";
 import { HiyokoTeacher } from "@/components/worlds/hiyoko-teacher";
+import { MamaTeacher } from "@/components/worlds/mama-teacher";
 import { Input } from "@/components/ui/input";
-import questionsData from "@/data/generated/questions.json";
 import shadowingData from "@/data/generated/shadowing.json";
+import level2ShadowingData from "@/data/level2/shadowing.json";
 import { getFirebaseAuth, getFirebaseFirestore } from "@/lib/firebase";
 import {
   recordConversationScore,
   recordShadowingScore,
 } from "@/lib/learning-progress";
+import { useLanguage } from "@/components/language-provider";
+import { useSearchParams } from "next/navigation";
 
 type ChatMode = "conversation" | "shadowing";
 type ConversationState =
@@ -62,10 +66,6 @@ type ConversationScore = {
   vocabularyScore: number;
   naturalScore: number;
   conversationScore: number;
-};
-
-type LearningQuestion = (typeof questionsData.lessons)[number]["questions"][number] & {
-  lesson: number;
 };
 
 type SpeechRecognitionAlternativeLike = { transcript: string };
@@ -106,17 +106,11 @@ type ShadowingEvaluation = {
   feedbackJa: string;
 };
 
-const learningQuestions: LearningQuestion[] = questionsData.lessons.flatMap(
-  (lesson) =>
-    lesson.questions.map((question) => ({ ...question, lesson: lesson.lesson })),
-);
-const initialQuestion = learningQuestions[0];
-
 const initialChatHistory: ChatMessage[] = [
   {
     id: 0,
     role: "assistant",
-    text: initialQuestion.text,
+    text: "こんにちは。きょうも日本語で話しましょう。きょうは何をしましたか。",
   },
 ];
 
@@ -208,27 +202,80 @@ function parseStoredMessages(value: unknown): ChatMessage[] | null {
   return parsed;
 }
 
-function findCurrentQuestion(messages: ChatMessage[]): LearningQuestion {
-  for (let index = messages.length - 1; index >= 0; index -= 1) {
-    const message = messages[index];
-    if (message.role !== "assistant") continue;
-    const questionText = message.text.split(/\r?\n/u).pop()?.trim() ?? "";
-    const question = learningQuestions.find((item) =>
-      item.text.startsWith(questionText),
-    );
-    if (question) return question;
-  }
-  return initialQuestion;
-}
-
 export function ChatRoom() {
+  const { language } = useLanguage();
+  const searchParams = useSearchParams();
+
+const level: 1 | 2 =
+  searchParams.get("level") === "2" ? 2 : 1;
+  const uiText =
+  language === "vi"
+    ? {
+        conversation: "Hội thoại",
+        shadowing: "Luyện nói đuổi",
+        remaining: (count: number) =>
+          `Còn ${count} lượt để chấm điểm`,
+        finishAndScore: "Kết thúc và chấm điểm",
+        evaluating: "Đang đánh giá và lưu...",
+        loadingHistory: "Đang tải lịch sử...",
+        savingHistory: "Đang lưu lịch sử...",
+        thinking: "Đang suy nghĩ...",
+        ended: "Cuộc hội thoại đã kết thúc",
+        listening: "Đang nghe...",
+        speak: "Hãy nói",
+        inputPlaceholder: "Nhập bằng tiếng Nhật",
+        send: "Gửi tin nhắn",
+        stopListening: "Dừng nghe",
+        startSpeaking: "Nói bằng giọng nói",
+        viewScore: "Xem điểm",
+        newConversation: "Bắt đầu hội thoại mới",
+        saving: "Đang lưu...",
+        retrySave: "Thử lưu lại",
+        viewHistory: "Xem lịch sử hội thoại",
+        backToLevels: "Quay lại màn hình cấp độ",
+      }
+    : {
+        conversation: "かいわ",
+        shadowing: "シャドウイング",
+        remaining: (count: number) =>
+          `採点まであと ${count} 回です`,
+        finishAndScore: "会話を終了して採点",
+        evaluating: "評価・保存中...",
+        loadingHistory: "履歴を読み込んでいます…",
+        savingHistory: "履歴を保存しています…",
+        thinking: "かんがえています…",
+        ended: "会話は終了しました",
+        listening: "きいています…",
+        speak: "はなしてください",
+        inputPlaceholder: "日本語で入力してください",
+        send: "メッセージを送信",
+        stopListening: "会話を止める",
+        startSpeaking: "話して会話する",
+        viewScore: "スコアを見る",
+        newConversation: "新しい会話を始める",
+        saving: "保存中...",
+        retrySave: "保存を再試行",
+        viewHistory: "会話履歴を表示",
+        backToLevels: "レベル選択画面へ戻る",
+      };
   const [isEvaluatingShadowing, setIsEvaluatingShadowing] = useState(false);
   const [mode, setMode] = useState<ChatMode>("conversation");
   const [messages, setMessages] = useState(initialChatHistory);
-  const [, setCurrentQuestion] = useState(initialQuestion);
+  const [completedTurns, setCompletedTurns] = useState(0);
   const [draftMessage, setDraftMessage] = useState("");
-  const [shadowSentenceIndex, setShadowSentenceIndex] = useState(0);
-  const shadowSentence = shadowingData.sentences[shadowSentenceIndex].text;
+  const selectedShadowingData =
+  level === 2
+    ? level2ShadowingData
+    : shadowingData;
+
+const [shadowSentenceIndex, setShadowSentenceIndex] =
+  useState(0);
+
+const shadowSentence =
+  selectedShadowingData.sentences[
+    shadowSentenceIndex %
+      selectedShadowingData.sentences.length
+  ].text;
   const [score, setScore] = useState<ShadowingScore>({
   total: null,
   pronunciation: null,
@@ -263,6 +310,7 @@ export function ChatRoom() {
   const [showScoreCard, setShowScoreCard] = useState(false);
   const [showLevelUpModal, setShowLevelUpModal] = useState(false);
   const nextMessageId = useRef(1);
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const currentUser = useRef<User | null>(null);
   const conversationId = useRef<string | null>(null);
@@ -275,6 +323,8 @@ export function ChatRoom() {
   const recognition = useRef<SpeechRecognitionLike | null>(null);
   const liveAudioContext = useRef<AudioContext | null>(null);
   const liveNextStartTime = useRef(0);
+  const livePlaybackEndTimer =
+    useRef<ReturnType<typeof setTimeout> | null>(null);
   const liveAssistantTranscript = useRef("");
   const transcriptRef = useRef("");
   const recognitionFailed = useRef(false);
@@ -288,13 +338,50 @@ export function ChatRoom() {
     timers.current.forEach(clearTimeout);
     timers.current = [];
   }
+  function finishLivePlaybackAfterQueue() {
+  if (livePlaybackEndTimer.current) {
+    clearTimeout(livePlaybackEndTimer.current);
+  }
+
+  const audioContext = liveAudioContext.current;
+
+  if (!audioContext) {
+    setIsSpeaking(false);
+    setState("idle");
+    return;
+  }
+
+  const remainingMilliseconds = Math.max(
+    0,
+    (liveNextStartTime.current -
+      audioContext.currentTime) *
+      1000,
+  );
+
+  livePlaybackEndTimer.current = setTimeout(() => {
+    setIsSpeaking(false);
+    setState("idle");
+    livePlaybackEndTimer.current = null;
+  }, remainingMilliseconds + 150);
+}
 
   useEffect(() => clearConversationTimers, []);
 
   useEffect(() => {
+  if (mode !== "conversation") {
+    return;
+  }
+
+  messagesEndRef.current?.scrollIntoView({
+    behavior: "smooth",
+    block: "end",
+  });
+}, [messages, mode]);
+
+  useEffect(() => {
   let cancelled = false;
 
-  void connectGeminiLive()
+  void connectGeminiLive(level)
     .then((socket) => {
       if (cancelled) {
         socket.close();
@@ -357,16 +444,17 @@ if (reply) {
 
     return nextMessages;
   });
+  setCompletedTurns((count) => count + 1);
 }
 
-  setIsSpeaking(false);
   if (
   shadowMediaRecorder.current &&
   shadowMediaRecorder.current.state !== "inactive"
 ) {
   shadowMediaRecorder.current.stop();
 }
-  setState("idle");
+
+finishLivePlaybackAfterQueue();
 }
 
   const parts = liveResponse.serverContent?.modelTurn?.parts;
@@ -376,6 +464,9 @@ if (Array.isArray(parts)) {
     const audioData = part.inlineData?.data;
 
     if (!audioData) continue;
+
+    setIsSpeaking(true);
+    setState("speaking");
 
     const binary = window.atob(audioData);
     const bytes = new Uint8Array(binary.length);
@@ -442,11 +533,17 @@ console.log("Gemini Live API connected.");
     });
 
   return () => {
-    cancelled = true;
-    liveSocket.current?.close();
-    liveSocket.current = null;
-  };
-}, []);
+  cancelled = true;
+
+  if (livePlaybackEndTimer.current) {
+    clearTimeout(livePlaybackEndTimer.current);
+    livePlaybackEndTimer.current = null;
+  }
+
+  liveSocket.current?.close();
+  liveSocket.current = null;
+};
+}, [level]);
 
   useEffect(
     () => () => {
@@ -481,6 +578,7 @@ console.log("Gemini Live API connected.");
         collection(firestore, "users", user.uid, "conversations"),
         {
           mode: selectedMode,
+          level,
           messages: nextMessages,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
@@ -501,6 +599,7 @@ console.log("Gemini Live API connected.");
       saveMode
         ? {
             mode: selectedMode,
+            level,
             messages: nextMessages,
             updatedAt: serverTimestamp(),
           }
@@ -537,7 +636,6 @@ console.log("Gemini Live API connected.");
 
         if (!user) {
           setMessages(initialChatHistory);
-          setCurrentQuestion(initialQuestion);
           setMode("conversation");
           modeRef.current = "conversation";
           nextMessageId.current = 1;
@@ -548,6 +646,19 @@ console.log("Gemini Live API connected.");
 
         void (async () => {
           try {
+            const shouldStartNewConversation =
+  sessionStorage.getItem("startNewConversation") === "true";
+
+if (shouldStartNewConversation) {
+  sessionStorage.removeItem("startNewConversation");
+  setMessages(initialChatHistory);
+  setMode("conversation");
+  modeRef.current = "conversation";
+  conversationId.current = null;
+  nextMessageId.current = 1;
+  persistenceReady.current = true;
+  return;
+}
             const firestore = getFirebaseFirestore();
             const conversations = collection(
               firestore,
@@ -556,19 +667,28 @@ console.log("Gemini Live API connected.");
               "conversations",
             );
             const recentConversation = await getDocs(
-              query(conversations, orderBy("updatedAt", "desc"), limit(1)),
-            );
+  query(
+    conversations,
+    where("level", "==", level),
+    orderBy("updatedAt", "desc"),
+    limit(1),
+  ),
+);
             if (!isMounted || sequence !== loadSequence) return;
 
             if (recentConversation.empty) {
               setMessages(initialChatHistory);
-              setCurrentQuestion(initialQuestion);
               setMode("conversation");
               modeRef.current = "conversation";
               nextMessageId.current = 1;
             } else {
               const savedConversation = recentConversation.docs[0];
               const data = savedConversation.data();
+              if (data.level !== level) {
+  throw new Error(
+    `Level ${level}の会話履歴ではありません。`,
+  );
+}
               const restoredMessages = parseStoredMessages(data.messages);
               if (!restoredMessages) {
                 throw new Error("Firestoreの会話履歴データが正しくありません。");
@@ -579,7 +699,6 @@ console.log("Gemini Live API connected.");
 
               conversationId.current = savedConversation.id;
               setMessages(restoredMessages);
-              setCurrentQuestion(findCurrentQuestion(restoredMessages));
               setMode(data.mode);
               modeRef.current = data.mode;
               nextMessageId.current =
@@ -615,15 +734,26 @@ console.log("Gemini Live API connected.");
       loadSequence += 1;
       unsubscribeAuth?.();
     };
-  }, []);
+  }, [level]);
 
   async function saveConversationScoreForUser(
-    user: User,
-    result: ConversationScore,
-    id: string,
-  ) {
-    return recordConversationScore(user.uid, id, result);
-  }
+  user: User,
+  result: ConversationScore,
+  id: string,
+  conversationMessages: Array<{
+    role: string;
+    text: string;
+  }>,
+) {
+  return recordConversationScore(
+  user.uid,
+  id,
+  result,
+  conversationMessages,
+  level,
+);
+
+}
 
   async function saveShadowingScoreForUser(
     user: User,
@@ -634,10 +764,11 @@ console.log("Gemini Live API connected.");
     setShadowScoreSaveError("");
     try {
       const update = await recordShadowingScore(
-        user.uid,
-        attemptId,
-        totalScore,
-      );
+  user.uid,
+  attemptId,
+  totalScore,
+  level,
+);
       if (currentUser.current?.uid === user.uid) {
         setIsShadowScoreSaved(true);
         if (update.leveledUp) setShowLevelUpModal(true);
@@ -657,6 +788,10 @@ console.log("Gemini Live API connected.");
   }
 
   async function handleEndConversation() {
+    if (completedTurns < 20) {
+
+  return;
+}
     if (
       isEvaluatingConversation ||
       isThinking ||
@@ -733,10 +868,11 @@ console.log("Gemini Live API connected.");
 
       try {
         const update = await saveConversationScoreForUser(
-          user,
-          result,
-          conversationDocumentId,
-        );
+  user,
+  result,
+  conversationDocumentId,
+  messages.map(({ role, text }) => ({ role, text })),
+);
         if (currentUser.current?.uid === user.uid) {
           setIsScoreSaved(true);
           if (update.leveledUp) setShowLevelUpModal(true);
@@ -771,11 +907,12 @@ console.log("Gemini Live API connected.");
     setIsSavingScore(true);
     setScoreSaveError("");
     try {
-      const update = await saveConversationScoreForUser(user, conversationScore, id);
-      if (currentUser.current?.uid === user.uid) {
-        setIsScoreSaved(true);
-        if (update.leveledUp) setShowLevelUpModal(true);
-      }
+      const update = await saveConversationScoreForUser(
+  user,
+  conversationScore,
+  id,
+  messages.map(({ role, text }) => ({ role, text })),
+);
     } catch (error) {
       console.error("Failed to retry saving conversation score.", error);
       if (currentUser.current?.uid === user.uid) {
@@ -823,7 +960,7 @@ console.log("Gemini Live API connected.");
     conversationId.current = null;
     scoreConversationId.current = null;
     setMessages(initialChatHistory);
-    setCurrentQuestion(initialQuestion);
+    setCompletedTurns(0);
     setMode("conversation");
     modeRef.current = "conversation";
     nextMessageId.current = 1;
@@ -836,6 +973,7 @@ console.log("Gemini Live API connected.");
     setShowScoreCard(false);
     setState("idle");
     setErrorMessage("");
+    sessionStorage.setItem("startNewConversation", "true");
   }
 
   function handleModeChange(nextMode: ChatMode) {
@@ -852,6 +990,15 @@ console.log("Gemini Live API connected.");
     }
     modeRef.current = nextMode;
     setMode(nextMode);
+    if (nextMode === "shadowing") {
+  setShadowSentenceIndex((currentIndex) =>
+    getRandomShadowingSentenceIndex(currentIndex),
+  );
+
+  setTranscript("");
+  transcriptRef.current = "";
+  setSpeechError("");
+}
 
     const user = currentUser.current;
     const id = conversationId.current;
@@ -941,16 +1088,24 @@ if (socket?.readyState === WebSocket.OPEN) {
       "Geminiから応答を取得できませんでした。もう一度お試しください。";
     try {
       const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: trimmedMessage,
-          mode: requestMode,
-          messages: messagesAfterUser.map(({ role, text }) => ({ role, text })),
-        }),
-      });
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    message: trimmedMessage,
+    mode: requestMode,
+    level,
+    messages: messagesAfterUser.map(
+      ({ role, text }) => ({
+        role,
+        text,
+      }),
+    ),
+  }),
+});
 
-      const result: unknown = await response.json();
+const result: unknown = await response.json();
       if (!response.ok) {
         userFacingError = getApiErrorMessage(result) ?? userFacingError;
         throw new Error(`Chat API returned ${response.status}.`);
@@ -975,10 +1130,12 @@ if (socket?.readyState === WebSocket.OPEN) {
 
       
       void playGeminiTts(reply, {
-  voice: "Leda",
-  style:
-    "Warm, friendly, clear, and easy to understand. Speak slowly for a beginner language learner.",
-onStart: () => {
+voice: level === 2 ? "Gacrux" : "Achird",
+style:
+  level === 2
+    ? "Speak Japanese in a calm, mature adult female teacher-like voice. Avoid a youthful or high-pitched delivery. Speak very slowly and clearly for a beginner learner. Add a short pause between sentences."
+    : "Speak Japanese in a bright, fresh, friendly young adult male teacher-like voice. Use a slightly higher pitch and an upbeat, approachable delivery, but do not sound like a child. Speak very slowly and clearly for a beginner learner. Add a short pause between sentences.",
+  onStart: () => {
   setMessages(messagesAfterAssistant);
   setIsSpeaking(true);
   setState("speaking");
@@ -993,12 +1150,6 @@ onStart: () => {
   setState("idle");
   setErrorMessage("音声を再生できませんでした。");
 });
-
-      const questionText = reply.split(/\r?\n/u).pop()?.trim() ?? "";
-      const matchedQuestion = learningQuestions.find((question) =>
-        question.text.startsWith(questionText),
-      );
-      if (matchedQuestion) setCurrentQuestion(matchedQuestion);
 
 if (canPersist && user) {
   setIsSaving(true);
@@ -1130,13 +1281,34 @@ instance.onend = () => {
   }
 }
 
+function getRandomShadowingSentenceIndex(
+  currentIndex: number,
+) {
+  const sentenceCount =
+  selectedShadowingData.sentences.length;
+
+  if (sentenceCount <= 1) {
+    return 0;
+  }
+
+  let nextIndex = currentIndex;
+
+  while (nextIndex === currentIndex) {
+    nextIndex = Math.floor(
+      Math.random() * sentenceCount
+    );
+  }
+
+  return nextIndex;
+}
+
 function handleNextShadowingSentence() {
   stopGeminiTts();
   recognition.current?.stop();
 
   setShadowSentenceIndex((currentIndex) =>
-    (currentIndex + 1) % shadowingData.sentences.length,
-  );
+  getRandomShadowingSentenceIndex(currentIndex),
+);
 
   setTranscript("");
   transcriptRef.current = "";
@@ -1165,10 +1337,12 @@ function handlePlaySentence() {
   setIsSpeaking(true);
 
   void playGeminiTts(shadowSentence, {
-    voice: "Leda",
-    style:
-      "Read the Japanese sentence exactly as written. Speak slowly, clearly, and naturally for a beginner Japanese learner.",
-    onStart: () => {
+voice: level === 2 ? "Gacrux" : "Achird",
+style:
+  level === 2
+    ? "Read the Japanese sentence exactly as written. Use a calm, mature adult female teacher-like voice. Speak very slowly, clearly, and naturally for a beginner Japanese learner."
+    : "Read the Japanese sentence exactly as written. Use a bright, fresh, friendly young adult male teacher-like voice. Use a slightly higher pitch, but do not sound like a child. Speak very slowly, clearly, and naturally for a beginner Japanese learner.",
+      onStart: () => {
       setIsSpeaking(true);
     },
     onEnd: () => {
@@ -1208,6 +1382,7 @@ async function evaluateShadowingAudio(
     );
     formData.append("targetSentence", shadowSentence);
     formData.append("transcript", recognizedText);
+    formData.append("language", language);
 
     const response = await fetch(
       "/api/shadowing/evaluate",
@@ -1222,12 +1397,28 @@ async function evaluateShadowingAudio(
       | { error?: string };
 
     if (!response.ok || !("pronunciationScore" in result)) {
-      throw new Error(
-        "error" in result && result.error
-          ? result.error
-          : "シャドウイングの採点に失敗しました。",
-      );
-    }
+  const apiError =
+    "error" in result && result.error
+      ? result.error
+      : "";
+
+  const isTemporaryGeminiError =
+    response.status === 503 ||
+    apiError.includes("503") ||
+    apiError.toLowerCase().includes("high demand");
+
+  setSpeechError(
+    isTemporaryGeminiError
+      ? language === "vi"
+        ? "Dịch vụ AI hiện đang quá tải. Vui lòng thử lại sau."
+        : "AIサービスが混み合っています。時間をおいてもう一度お試しください。"
+      : language === "vi"
+        ? "Không thể chấm điểm phần luyện nói đuổi. Vui lòng thử lại."
+        : "シャドウイングの採点に失敗しました。もう一度お試しください。",
+  );
+
+  return;
+}
 
     const total = Math.round(
     result.pronunciationScore * 0.35 +
@@ -1270,14 +1461,45 @@ if (user) {
       error,
     );
 
-    setSpeechError(
-      error instanceof Error
-        ? error.message
-        : "シャドウイングの採点に失敗しました。",
-    );
+    const errorText =
+  error instanceof Error ? error.message : "";
+
+const isTemporaryGeminiError =
+  errorText.includes("503") ||
+  errorText.toLowerCase().includes("high demand");
+
+setSpeechError(
+  isTemporaryGeminiError
+    ? language === "vi"
+      ? "Dịch vụ AI hiện đang quá tải. Vui lòng thử lại sau."
+      : "AIサービスが混み合っています。時間をおいてもう一度お試しください。"
+    : language === "vi"
+      ? "Không thể chấm điểm phần luyện nói đuổi. Vui lòng thử lại."
+      : "シャドウイングの採点に失敗しました。もう一度お試しください。",
+);
   } finally {
     setIsEvaluatingShadowing(false);
   }
+}
+function handleRetryShadowingEvaluation() {
+  const audioBlob = shadowAudioBlob.current;
+  const recognizedText = transcriptRef.current.trim();
+
+  if (
+    !audioBlob ||
+    audioBlob.size === 0 ||
+    !recognizedText ||
+    isEvaluatingShadowing
+  ) {
+    return;
+  }
+
+  setSpeechError("");
+
+  void evaluateShadowingAudio(
+    audioBlob,
+    recognizedText,
+  );
 }
 
   async function handleRecordShadowing() {
@@ -1425,44 +1647,69 @@ mediaRecorder.start();
           : "idle";
 
   return (
-    <main className="relative isolate min-h-svh overflow-y-auto bg-[#4d3324] bg-[url('/images/bird-house-classroom.png')] bg-cover bg-center bg-no-repeat px-3 pb-5 pt-4 sm:px-6 sm:pb-7 sm:pt-5 lg:h-svh lg:min-h-0">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40"
-      />
+    <main
+  style={{
+    backgroundImage:
+      level === 2
+        ? "url('/images/blue-sky-classroom.webp')"
+        : "url('/images/bird-house-classroom.png')",
+  }}
+  className={`relative isolate min-h-svh overflow-y-auto bg-cover bg-center bg-no-repeat px-3 pb-5 pt-4 sm:px-6 sm:pb-7 sm:pt-5 lg:h-svh lg:min-h-0 ${
+    level === 2
+      ? "bg-[#8bcbea]"
+      : "bg-[#4d3324]"
+  }`}
+>
 
       <div className="relative mx-auto flex min-h-[calc(100svh-2.25rem)] max-w-[1440px] flex-col lg:min-h-0">
         <header className="relative z-20 grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-4">
-          <Link
+          <a
             href="/levels"
+            onClick={() => {
+  sessionStorage.setItem("startNewConversation", "true");
+}}
+
             className="inline-flex size-10 items-center justify-center rounded-full border border-white/60 bg-[#fff9ef]/90 text-[#5b3b28] shadow-md transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39] sm:size-11"
-            aria-label="Bird Houseへ戻る"
+            aria-label={uiText.backToLevels}
           >
             <ArrowLeft aria-hidden="true" className="size-5" />
-          </Link>
+          </a>
 
           <div className="rounded-2xl border border-[#f2dfc5]/80 bg-[#fffaf4]/90 px-2 py-2 text-center shadow-[0_4px_12px_rgba(51,26,13,0.25)] backdrop-blur-sm sm:rounded-full sm:px-6 sm:py-2.5">
             <h1 className="text-sm font-black text-[#34251c] sm:text-lg md:text-xl">
-              🐣 HIYOKO先生の日本語会話教室
+              {level === 2
+  ? language === "vi"
+    ? "🐔 Lớp hội thoại tiếng Nhật của cô MAMA"
+    : "🐔 MAMA先生の日本語会話教室"
+  : language === "vi"
+    ? "🐣 Lớp hội thoại tiếng Nhật của thầy HIYOKO"
+    : "🐣 HIYOKO先生の日本語会話教室"}
             </h1>
             <p className="mt-0.5 text-[11px] font-bold tracking-wide text-[#765b47] sm:text-sm">
-              Level1 Bird House
+              {level === 2
+  ? "Level 2 Blue Sky"
+  : "Level 1 Bird House"}
             </p>
           </div>
           <button
             type="button"
             onClick={() => setShowHistory(true)}
             className="inline-flex size-10 items-center justify-center rounded-full border border-white/60 bg-[#fff9ef]/90 text-[#5b3b28] shadow-md transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39] sm:size-11"
-            aria-label="会話履歴を表示"
+            aria-label={uiText.viewHistory}
           >
             <History aria-hidden="true" className="size-5" />
           </button>
         </header>
 
+<div className="relative z-20 mt-3 flex flex-wrap items-center justify-center gap-3">
         <nav
-          aria-label="レッスンモード"
+          aria-label={
+  language === "vi"
+    ? "Chế độ học"
+    : "レッスンモード"
+}
           role="tablist"
-          className="relative z-20 mx-auto mt-3 flex w-fit rounded-full border border-white/40 bg-black/20 p-1 shadow-lg backdrop-blur-md"
+          className="relative z-20 flex w-fit rounded-full border border-white/40 bg-black/20 p-1 shadow-lg backdrop-blur-md"
         >
           <ModeTab
             selected={mode === "conversation"}
@@ -1474,7 +1721,7 @@ mediaRecorder.start();
             }
             onClick={() => handleModeChange("conversation")}
           >
-            かいわ
+            {uiText.conversation}
           </ModeTab>
           <ModeTab
             selected={mode === "shadowing"}
@@ -1486,16 +1733,40 @@ mediaRecorder.start();
             }
             onClick={() => handleModeChange("shadowing")}
           >
-            シャドウイング
+            {uiText.shadowing}
           </ModeTab>
         </nav>
+        {completedTurns < 20 && (
+  <p className="whitespace-nowrap rounded-full bg-white/90 px-4 py-2 text-sm font-bold text-[#3b2a1f] shadow-md">
+    {uiText.remaining(20 - completedTurns)}
+  </p>
+)}
+              <button
+                type="button"
+                onClick={() => void handleEndConversation()}
+                disabled={
+                  completedTurns < 20 ||
+                  isThinking ||
+                  isSaving ||
+                  isHistoryLoading ||
+                  isEvaluatingConversation ||
+                  !messages.some((message) => message.role === "user") ||
+                  !persistenceReady.current
+                }
+                className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#fff7e8] px-5 text-sm font-bold text-[#573d2c] shadow transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isEvaluatingConversation
+  ? uiText.evaluating
+  : uiText.finishAndScore}
+              </button>
+        </div>
 
         {isHistoryLoading ? (
           <p
             role="status"
             className="relative z-20 mx-auto mt-2 rounded-full bg-[#fffaf2]/90 px-4 py-2 text-sm font-bold text-[#493a2e]"
           >
-            会話履歴を読み込んでいます…
+            {uiText.loadingHistory}
           </p>
         ) : null}
         {persistenceError ? (
@@ -1519,23 +1790,50 @@ mediaRecorder.start();
           aria-label={mode === "conversation" ? "会話レッスン" : "シャドウイング"}
           className="relative flex flex-1 flex-col"
         >
-          <div className="relative z-10 mx-auto grid w-full flex-1 grid-cols-1 items-center gap-5 py-5 sm:gap-7 md:max-w-[1180px] md:grid-cols-[minmax(220px,0.8fr)_minmax(0,1.2fr)] md:gap-10 md:py-8">
-            <div className="relative z-10 flex h-[155px] items-end justify-center sm:h-[210px] md:h-[300px]">
+          <div
+  className={`relative z-10 mx-auto grid w-full flex-1 grid-cols-1 items-center gap-5 py-5 sm:gap-7 md:max-w-[1180px] md:grid-cols-[minmax(220px,0.8fr)_minmax(0,1.2fr)] md:gap-10 md:py-8 ${
+    level === 2
+      ? "-translate-y-[30px] sm:-translate-y-[45px] md:-translate-y-[70px]"
+      : ""
+  }`}
+>
+            <div
+  className={`relative z-10 flex items-end justify-center ${
+    level === 2
+      ? "h-[340px] sm:h-[430px] md:h-[520px]"
+      : "h-[155px] sm:h-[210px] md:h-[300px]"
+  }`}
+>
               <span
                 aria-hidden="true"
                 className={`pointer-events-none absolute -top-3 left-1/2 z-20 -translate-x-1/2 text-3xl transition-opacity ${state === "praise" ? "sparkle-burst opacity-100" : "opacity-0"}`}
               >
                 ✨
               </span>
-              <div className="flex h-[220px] w-[220px] items-end justify-center overflow-visible sm:h-[280px] sm:w-[280px] md:h-[360px] md:w-[360px]">
-                <HiyokoTeacher
-                  mood={hiyokoMood}
-                  className="scale-[0.68] origin-bottom sm:scale-[0.9] md:scale-100"
-                />
-              </div>
-              <p className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#fffaf0]/85 px-3 py-1 text-[10px] font-bold text-[#5b412f] shadow-sm sm:text-xs">
-                HIYOKO先生
-              </p>
+              <div
+  className={`flex shrink-0 items-end justify-center overflow-visible ${
+    level === 2
+      ? "h-[340px] w-[280px] sm:h-[430px] sm:w-[350px] md:h-[520px] md:w-[420px]"
+      : "h-[220px] w-[220px] sm:h-[280px] sm:w-[280px] md:h-[360px] md:w-[360px]"
+  }`}
+>
+  {level === 2 ? (
+  <MamaTeacher className="h-full w-full origin-bottom -translate-y-[20px] scale-75 sm:-translate-y-[30px] md:-translate-y-[40px]" />
+) : (
+    <HiyokoTeacher
+      mood={hiyokoMood}
+      className="origin-bottom scale-[0.68] sm:scale-[0.9] md:scale-100"
+    />
+  )}
+</div>
+
+              <p
+  className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#fffaf0]/85 px-3 py-1 text-[10px] font-bold text-[#5b412f] shadow-sm sm:text-xs ${
+    level === 2 ? "bottom-[40px]" : "-bottom-1"
+  }`}
+>
+  {level === 2 ? "MAMA先生" : "HIYOKO先生"}
+</p>
             </div>
 
             {mode === "conversation" ? (
@@ -1557,6 +1855,10 @@ mediaRecorder.start();
                       {message.text}
                     </p>
                   ))}
+                  <div
+  ref={messagesEndRef}
+  aria-hidden="true"
+/>
                 </div>
               </div>
             ) : (
@@ -1566,6 +1868,7 @@ mediaRecorder.start();
                 className="relative mx-auto max-h-[420px] min-h-[280px] w-full max-w-[680px] overflow-y-auto rounded-[26px] border border-white/30 bg-[#fffaf2]/35 px-5 py-4 shadow-[0_12px_30px_rgba(45,24,14,0.2)] backdrop-blur-md sm:px-7 md:h-[390px] md:w-[calc(100%+50px)] md:max-w-[730px] md:-translate-x-[50px] md:-translate-y-[10px] md:py-5"
               >
                 <ShadowingPanel
+                  language={language}
                   sentence={shadowSentence}
                   score={score}
                   transcript={transcript}
@@ -1580,6 +1883,7 @@ mediaRecorder.start();
                   onRecord={handleRecordShadowing}
                   onStop={handleStopShadowing}
                   onNext={handleNextShadowingSentence}
+                  onRetryEvaluation={handleRetryShadowingEvaluation}
                   onRetrySave={() => void handleRetryShadowScoreSave()}
                 />
               </div>
@@ -1589,80 +1893,116 @@ mediaRecorder.start();
 
         {mode === "conversation" ? (
           <section
-            aria-label="会話する"
-            className="relative z-20 mx-auto mt-3 flex w-full max-w-[950px] flex-col items-center gap-3 sm:mt-5 sm:gap-4"
+            aria-label={
+  language === "vi"
+    ? "Thực hành hội thoại"
+    : "会話する"
+}
+            className={`relative z-[9999] flex w-full max-w-[950px] flex-col items-center gap-3 sm:gap-4 ${
+  level === 2
+  ? "-translate-y-[100px] sm:-translate-y-[130px] md:-translate-y-[160px]"
+  : "sm:mt-5"
+}`}
           >
-          <div className="flex items-center justify-center gap-1.5 sm:gap-3">
-            <VoiceWave active={state === "listening"} />
-            <button
-              type="button"
-              aria-label={state === "listening" ? "会話を止める" : "話して会話する"}
-              aria-pressed={state === "listening"}
-              disabled={false}
-              onClick={handleMicrophone}
-              className={`relative -top-10 flex size-[76px] items-center justify-center rounded-full border-[5px] border-[#f5e8d7] shadow-[0_8px_20px_rgba(42,24,15,0.35),inset_0_2px_0_rgba(255,255,255,0.8)] transition duration-200 hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#214d39] sm:size-[94px] ${state === "listening" ? "bg-[#ed9b52] text-white listening-pulse" : "bg-gradient-to-b from-white to-[#e6edf2] text-[#344b69] hover:scale-105"}`}
-            >
-              {state === "listening" ? (
-                <MicOff aria-hidden="true" className="size-8 sm:size-10" />
-              ) : (
-                <Mic aria-hidden="true" className="size-8 sm:size-10" />
-              )}
-            </button>
-            <VoiceWave active={state === "listening"} />
-          </div>
-          <p
-            aria-live="polite"
-            className="text-sm font-extrabold tracking-wide text-[#fff7e6] drop-shadow-[0_2px_2px_rgba(47,25,13,0.65)] sm:text-base"
-          >
-            {isHistoryLoading
-              ? "履歴を読み込んでいます…"
-              : isSaving
-                ? "履歴を保存しています…"
-                : isThinking
-                  ? "かんがえています…"
-                    : isConversationEnded
-                      ? "会話は終了しました"
-                      : state === "listening"
-                        ? "きいています…"
-                        : "はなしてください"}
-          </p>
-
+          
           <form
-            onSubmit={handleMessageSubmit}
-            className="flex w-full items-center gap-2 sm:gap-3"
-          >
-            <Input
-              id="chat-message"
-              aria-label="メッセージ"
-              value={draftMessage}
-              onChange={(event) => setDraftMessage(event.target.value)}
-              maxLength={2000}
-              disabled={
-                isThinking ||
-                isSaving ||
-                isHistoryLoading ||
-                isConversationEnded ||
-                !persistenceReady.current
-              }
-              placeholder="日本語で入力してください"
-              className="h-12 rounded-full border-[#e9d8c5] bg-[#fffaf1]/95 px-5 text-sm font-bold text-[#392b20] placeholder:text-[#8a7867] sm:text-base"
-            />
-            <button
-              type="submit"
-              aria-label="メッセージを送信"
-              disabled={
-                isThinking ||
-                isSaving ||
-                isHistoryLoading ||
-                isConversationEnded ||
-                !persistenceReady.current ||
-                draftMessage.trim().length === 0
-              }
-              className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-[#416d54] text-white shadow-md transition hover:bg-[#315a43] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39]"
-            >
-              <Send aria-hidden="true" className="size-5" />
-            </button>
-          </form>
+  onSubmit={handleMessageSubmit}
+  className="flex w-full items-end gap-2 sm:gap-3"
+>
+  <Input
+    id="chat-message"
+    aria-label={
+  language === "vi"
+    ? "Tin nhắn"
+    : "メッセージ"
+}
+    value={draftMessage}
+    onChange={(event) =>
+      setDraftMessage(event.target.value)
+    }
+    maxLength={2000}
+    disabled={
+      isThinking ||
+      isSaving ||
+      isHistoryLoading ||
+      isConversationEnded ||
+      !persistenceReady.current
+    }
+    placeholder={uiText.inputPlaceholder}
+    className="h-12 min-w-0 flex-1 -translate-y-15 rounded-full border-[#e9d8c5] bg-[#fffaf1]/95 px-5 text-sm font-bold text-[#392b20] placeholder:text-[#8a7867] sm:text-base"
+  />
+
+  <button
+    type="submit"
+    aria-label={uiText.send}
+    disabled={
+      isThinking ||
+      isSaving ||
+      isHistoryLoading ||
+      isConversationEnded ||
+      !persistenceReady.current ||
+      draftMessage.trim().length === 0
+    }
+    className="inline-flex size-12 shrink-0 -translate-y-15 items-center justify-center rounded-full bg-[#416d54] text-white shadow-md transition hover:bg-[#315a43] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39]"
+  >
+    <Send aria-hidden="true" className="size-5" />
+  </button>
+
+  <div className="relative shrink-0 -translate-y-12">
+    {(state === "listening" || errorMessage) && (
+      <p
+        role={errorMessage ? "alert" : "status"}
+        aria-live="polite"
+        className="absolute bottom-full right-0 mb-3 w-max max-w-[320px] rounded-xl bg-black/70 px-4 py-2 text-center text-sm font-bold text-white shadow-lg"
+      >
+        {errorMessage
+  ? errorMessage
+  : uiText.speak}
+      </p>
+    )}
+
+    <button
+      type="button"
+      aria-label={
+  state === "listening"
+    ? uiText.stopListening
+    : uiText.startSpeaking
+}
+      aria-pressed={state === "listening"}
+      onClick={handleMicrophone}
+      disabled={
+        isThinking ||
+        isConversationEnded ||
+        isHistoryLoading
+      }
+      className={`group flex size-[110px] cursor-pointer items-center justify-center rounded-full transition disabled:cursor-not-allowed disabled:opacity-50 sm:size-[126px] ${
+        state === "listening"
+          ? "bg-[#ed9b52]/20"
+          : "bg-transparent"
+      }`}
+    >
+      <span
+        className={`pointer-events-none flex size-[76px] items-center justify-center rounded-full border-[5px] border-[#f5e8d7] shadow-[0_8px_20px_rgba(42,24,15,0.35),inset_0_2px_0_rgba(255,255,255,0.8)] transition duration-200 group-hover:-translate-y-1 group-hover:scale-105 sm:size-[94px] ${
+          state === "listening"
+            ? "bg-[#ed9b52] text-white listening-pulse"
+            : "bg-gradient-to-b from-white to-[#e6edf2] text-[#344b69]"
+        }`}
+      >
+        {state === "listening" ? (
+          <MicOff
+            aria-hidden="true"
+            className="size-8 sm:size-10"
+          />
+        ) : (
+          <Mic
+            aria-hidden="true"
+            className="size-8 sm:size-10"
+          />
+        )}
+      </span>
+    </button>
+  </div>
+</form>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {isConversationEnded ? (
               <>
@@ -1671,7 +2011,7 @@ mediaRecorder.start();
                   onClick={() => setShowScoreCard(true)}
                   className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#fff7e8] px-5 text-sm font-bold text-[#573d2c] shadow transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39]"
                 >
-                  スコアを見る
+                  {uiText.viewScore}
                 </button>
                 {isScoreSaved ? (
                   <button
@@ -1679,29 +2019,11 @@ mediaRecorder.start();
                     onClick={handleNewConversation}
                     className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#416d54] px-5 text-sm font-bold text-white shadow transition hover:bg-[#315a43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39]"
                   >
-                    新しい会話を始める
+                    {uiText.newConversation}
                   </button>
                 ) : null}
               </>
-            ) : (
-              <button
-                type="button"
-                onClick={() => void handleEndConversation()}
-                disabled={
-                  isThinking ||
-                  isSaving ||
-                  isHistoryLoading ||
-                  isEvaluatingConversation ||
-                  !messages.some((message) => message.role === "user") ||
-                  !persistenceReady.current
-                }
-                className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#fff7e8] px-5 text-sm font-bold text-[#573d2c] shadow transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39] disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {isEvaluatingConversation
-                  ? "評価・保存中..."
-                  : "会話を終了して採点"}
-              </button>
-            )}
+) : null}
           </div>
           {evaluationError ? (
             <p role="alert" className="text-sm font-bold text-[#fff0e8]">
@@ -1719,7 +2041,7 @@ mediaRecorder.start();
                 disabled={isSavingScore}
                 className="rounded-full bg-[#fff7e8] px-4 py-2 text-sm font-bold text-[#573d2c] disabled:opacity-50"
               >
-                {isSavingScore ? "保存中..." : "保存を再試行"}
+                {isSavingScore ? uiText.saving : uiText.retrySave}
               </button>
             </div>
           ) : null}
@@ -1740,6 +2062,7 @@ mediaRecorder.start();
       ) : null}
       {showScoreCard && conversationScore ? (
         <ConversationScoreDialog
+          language={language}
           score={conversationScore}
           isSaved={isScoreSaved}
           isSaving={isSavingScore}
@@ -1749,7 +2072,10 @@ mediaRecorder.start();
         />
       ) : null}
       {showLevelUpModal ? (
-        <LevelUpDialog onClose={() => setShowLevelUpModal(false)} />
+        <LevelUpDialog
+  onClose={() => setShowLevelUpModal(false)}
+  onGoToLevels={handleNewConversation}
+/>
       ) : null}
     </main>
   );
@@ -1785,6 +2111,7 @@ function ModeTab({
 }
 
 function ShadowingPanel({
+  language,
   sentence,
   score,
   transcript,
@@ -1799,8 +2126,10 @@ function ShadowingPanel({
   onRecord,
   onStop,
   onNext,
+  onRetryEvaluation,
   onRetrySave,
 }: {
+  language: "ja" | "vi";
   sentence: string;
   score: ShadowingScore;
   transcript: string;
@@ -1815,13 +2144,26 @@ function ShadowingPanel({
   onRecord: () => void;
   onStop: () => void;
   onNext: () => void;
+  onRetryEvaluation: () => void;
   onRetrySave: () => void;
 }) {
   const scoreItems = [
-  ["発音", score.pronunciation],
-  ["リズム", score.rhythm],
-  ["流暢さ", score.fluency],
-  ["再現率", score.reproduction],
+  [
+    language === "vi" ? "Phát âm" : "発音",
+    score.pronunciation,
+  ],
+  [
+    language === "vi" ? "Nhịp điệu" : "リズム",
+    score.rhythm,
+  ],
+  [
+    language === "vi" ? "Độ trôi chảy" : "流暢さ",
+    score.fluency,
+  ],
+  [
+    language === "vi" ? "Độ chính xác" : "再現率",
+    score.reproduction,
+  ],
 ] as const;
 
   return (
@@ -1830,7 +2172,7 @@ function ShadowingPanel({
         htmlFor="shadow-sentence"
         className="block text-xs font-extrabold tracking-wide text-[#604a38] sm:text-sm"
       >
-        例文
+        {language === "vi" ? "Câu mẫu" : "例文"}
       </label>
       <textarea
         id="shadow-sentence"
@@ -1848,7 +2190,13 @@ function ShadowingPanel({
           className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#416d54] px-4 text-sm font-bold text-white shadow transition hover:bg-[#315a43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Volume2 aria-hidden="true" className="size-4" />
-          {isSpeaking ? "再生中..." : "再生"}
+          {isSpeaking
+  ? language === "vi"
+    ? "Đang phát..."
+    : "再生中..."
+  : language === "vi"
+    ? "Phát"
+    : "再生"}
         </button>
         <button
           type="button"
@@ -1866,7 +2214,13 @@ function ShadowingPanel({
           } disabled:cursor-not-allowed disabled:opacity-50`}
         >
           <Mic aria-hidden="true" className="size-4" />
-          {isRecording ? "録音中..." : "録音"}
+          {isRecording
+  ? language === "vi"
+    ? "Đang ghi âm..."
+    : "録音中..."
+  : language === "vi"
+    ? "Ghi âm"
+    : "録音"}
         </button>
         <button
           type="button"
@@ -1875,52 +2229,85 @@ function ShadowingPanel({
           className="inline-flex min-h-10 items-center gap-2 rounded-full bg-black/10 px-4 text-sm font-bold text-[#493a2e] transition hover:bg-black/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39]"
         >
           <Square aria-hidden="true" className="size-3.5" />
-          停止
+          {language === "vi" ? "Dừng" : "停止"}
         </button>
       </div>
 
       <div className="rounded-2xl border border-white/40 bg-white/35 p-3 sm:p-4">
         <p className="text-xs font-extrabold tracking-wide text-[#604a38] sm:text-sm">
-          文字起こし
+          {language === "vi" ? "Văn bản nhận dạng" : "文字起こし"}
         </p>
         <p
           aria-live="polite"
           className="mt-2 min-h-7 text-sm font-bold leading-relaxed text-[#30251e] sm:text-base"
         >
-          {transcript || "録音すると、ここに文字起こしが表示されます。"}
+          {transcript ||
+  (language === "vi"
+    ? "Sau khi ghi âm, văn bản nhận dạng sẽ hiển thị tại đây."
+    : "録音すると、ここに文字起こしが表示されます。")}
         </p>
         {speechError ? (
-          <p role="alert" className="mt-2 text-sm font-bold text-[#8d332b]">
-            {speechError}
-          </p>
-        ) : null}
+  <div className="mt-3">
+    <p
+      role="alert"
+      className="text-sm font-bold text-[#8d332b]"
+    >
+      {speechError}
+    </p>
+
+    {transcript ? (
+      <button
+        type="button"
+        onClick={onRetryEvaluation}
+        disabled={isEvaluating}
+        className="mt-3 rounded-full bg-[#416d54] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#315a43] disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {isEvaluating
+          ? language === "vi"
+            ? "Đang chấm lại..."
+            : "再採点中..."
+          : language === "vi"
+            ? "Chấm điểm lại"
+            : "もう一度採点する"}
+      </button>
+    ) : null}
+  </div>
+) : null}
       </div>
 
       <div className="rounded-2xl border border-white/40 bg-white/35 p-3 sm:p-4">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h3 className="text-sm font-extrabold text-[#493a2e]">スコア</h3>
+          <h3 className="text-sm font-extrabold text-[#493a2e]">{language === "vi" ? "Điểm" : "スコア"}</h3>
           {isEvaluating ? (
   <p
     role="status"
     className="text-sm font-bold text-[#315a43]"
   >
-    採点しています…
+    {language === "vi"
+  ? "Đang chấm điểm..."
+  : "採点しています…"}
   </p>
 ) : null}
           <p className="text-sm font-black text-[#315a43]">
-            総合点 <span className="text-xl">{score.total ?? "—"}</span>
+            {language === "vi" ? "Tổng điểm" : "総合点"} <span className="text-xl">{score.total ?? "—"}</span>
             <span className="text-xs"> / 100</span>
           </p>
         </div>
         <p className="mb-3 text-xs font-semibold text-[#604a38]">
-          総合点は、発音・リズム・流暢さ・再現率から計算しています。
+          {language === "vi"
+  ? "Tổng điểm được tính từ phát âm, nhịp điệu, độ trôi chảy và độ chính xác."
+  : "総合点は、発音・リズム・流暢さ・再現率から計算しています。"}
         </p>
         <div className="grid grid-cols-2 gap-x-4 gap-y-3">
           {scoreItems.map(([label, value]) => (
             <div key={label}>
               <div className="mb-1 flex justify-between text-xs font-bold text-[#5d4c3e]">
                 <span>{label}</span>
-                <span>{value === null ? "未実装" : value}</span>
+                <span>{value === null
+  ? language === "vi"
+    ? "Chưa có"
+    : "未実装"
+  : value}</span>
               </div>
               {value !== null ? (
                 <div
@@ -1943,7 +2330,9 @@ function ShadowingPanel({
         {score.feedbackJa ? (
   <div className="mt-4 rounded-2xl bg-[#eef4ec] p-3">
     <p className="text-xs font-extrabold text-[#315a43]">
-      HIYOKO先生のアドバイス
+      {language === "vi"
+  ? "Lời khuyên của thầy HIYOKO"
+  : "HIYOKO先生のアドバイス"}
     </p>
     <p className="mt-2 text-sm font-bold leading-relaxed text-[#493a2e]">
       {score.feedbackJa}
@@ -1959,16 +2348,20 @@ function ShadowingPanel({
     disabled={isEvaluating || isSavingScore}
     className="rounded-full bg-[#416d54] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#315a43] disabled:cursor-not-allowed disabled:opacity-50"
   >
-    つぎの例文
+    {language === "vi" ? "Câu mẫu tiếp theo" : "つぎの例文"}
   </button>
 </div>
             {isSavingScore ? (
               <p role="status" className="text-sm font-bold text-[#604a38]">
-                学習進捗を保存しています…
+                {language === "vi"
+  ? "Đang lưu tiến độ học tập..."
+  : "学習進捗を保存しています…"}
               </p>
             ) : isScoreSaved ? (
               <p role="status" className="text-sm font-bold text-[#315a43]">
-                学習進捗を保存しました。
+                {language === "vi"
+  ? "Đã lưu tiến độ học tập."
+  : "学習進捗を保存しました。"}
               </p>
             ) : null}
             {scoreSaveError ? (
@@ -2000,6 +2393,7 @@ function ShadowingPanel({
 }
 
 function ConversationScoreDialog({
+  language,
   score,
   isSaved,
   isSaving,
@@ -2007,6 +2401,7 @@ function ConversationScoreDialog({
   onRetrySave,
   onClose,
 }: {
+  language: "ja" | "vi";
   score: ConversationScore;
   isSaved: boolean;
   isSaving: boolean;
@@ -2015,11 +2410,23 @@ function ConversationScoreDialog({
   onClose: () => void;
 }) {
   const scoreItems = [
-    ["文法", score.grammarScore],
-    ["語彙", score.vocabularyScore],
-    ["自然さ", score.naturalScore],
-    ["会話力", score.conversationScore],
-  ] as const;
+  [
+    language === "vi" ? "Ngữ pháp" : "文法",
+    score.grammarScore,
+  ],
+  [
+    language === "vi" ? "Từ vựng" : "語彙",
+    score.vocabularyScore,
+  ],
+  [
+    language === "vi" ? "Độ tự nhiên" : "自然さ",
+    score.naturalScore,
+  ],
+  [
+    language === "vi" ? "Khả năng hội thoại" : "会話力",
+    score.conversationScore,
+  ],
+] as const;
 
   return (
     <div
@@ -2039,12 +2446,18 @@ function ConversationScoreDialog({
             id="conversation-score-title"
             className="text-xl font-black text-[#34251c]"
           >
-            会話スコア
+            {language === "vi"
+  ? "Điểm hội thoại"
+  : "会話スコア"}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="スコアを閉じる"
+            aria-label={
+  language === "vi"
+    ? "Đóng bảng điểm"
+    : "スコアを閉じる"
+}
             className="inline-flex size-9 items-center justify-center rounded-full text-[#5b3b28] transition hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-[#244d39]"
           >
             <X aria-hidden="true" className="size-5" />
@@ -2052,13 +2465,17 @@ function ConversationScoreDialog({
         </header>
 
         <div className="mt-4 rounded-2xl bg-[#e8f1df] px-4 py-4 text-center">
-          <p className="text-sm font-bold text-[#4c6542]">総合評価</p>
+          <p className="text-sm font-bold text-[#4c6542]">{language === "vi"
+  ? "Đánh giá tổng thể"
+  : "総合評価"}</p>
           <p className="mt-1 text-4xl font-black text-[#315a43]">
             {score.totalScore}
             <span className="ml-1 text-base">/ 100</span>
           </p>
           <p className="mt-1 text-xs font-semibold text-[#5c7153]">
-            4項目の平均点です
+            {language === "vi"
+  ? "Điểm trung bình của 4 mục"
+  : "4項目の平均点です"}
           </p>
         </div>
 
@@ -2089,7 +2506,9 @@ function ConversationScoreDialog({
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           {isSaving ? (
             <p role="status" className="text-sm font-semibold text-[#604a38]">
-              Firestoreに保存しています…
+              {language === "vi"
+  ? "Đang lưu kết quả..."
+  : "Firestoreに保存しています…"}
             </p>
           ) : saveError ? (
             <div>
@@ -2101,12 +2520,16 @@ function ConversationScoreDialog({
                 onClick={onRetrySave}
                 className="mt-2 text-sm font-bold text-[#315a43] underline"
               >
-                保存を再試行
+                {language === "vi"
+  ? "Thử lưu lại"
+  : "保存を再試行"}
               </button>
             </div>
           ) : isSaved ? (
             <p role="status" className="text-sm font-semibold text-[#315a43]">
-              Firestoreに保存しました。
+              {language === "vi"
+  ? "Đã lưu kết quả."
+  : "Firestoreに保存しました。"}
             </p>
           ) : null}
           <button
@@ -2114,7 +2537,7 @@ function ConversationScoreDialog({
             onClick={onClose}
             className="ml-auto min-h-10 rounded-full bg-[#416d54] px-5 text-sm font-bold text-white transition hover:bg-[#315a43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39]"
           >
-            閉じる
+        {language === "vi" ? "Đóng" : "閉じる"}
           </button>
         </div>
       </section>
@@ -2122,7 +2545,13 @@ function ConversationScoreDialog({
   );
 }
 
-function LevelUpDialog({ onClose }: { onClose: () => void }) {
+function LevelUpDialog({
+  onClose,
+  onGoToLevels,
+}: {
+  onClose: () => void;
+  onGoToLevels: () => void;
+}) {
   return (
     <div
       className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
@@ -2158,7 +2587,10 @@ function LevelUpDialog({ onClose }: { onClose: () => void }) {
           </button>
           <Link
             href="/levels"
-            onClick={onClose}
+            onClick={() => {
+  onGoToLevels();
+  onClose();
+}}
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#416d54] px-5 text-sm font-bold text-white transition hover:bg-[#315a43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39]"
           >
             レベルを見る

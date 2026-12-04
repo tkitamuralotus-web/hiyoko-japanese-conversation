@@ -54,5 +54,5 @@ export function getRegistrationErrorMessage(error: unknown): string {
     return getAuthErrorMessage(error);
   }
 
-  return "アカウントを作成できませんでした。入力内容とFirebaseの設定をご確認ください。";
+  return "許可されていないメールアドレスです。管理者にお問い合わせください。";
 }

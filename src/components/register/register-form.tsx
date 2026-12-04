@@ -6,18 +6,34 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 type RegisterFormProps = {
+  text: {
+  name: string;
+  namePlaceholder: string;
+  email: string;
+  emailPlaceholder: string;
+  password: string;
+  passwordPlaceholder: string;
+  passwordConfirm: string;
+  passwordConfirmPlaceholder: string;
+  createAccount: string;
+  creatingAccount: string;
+};
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   busy: boolean;
 };
 
-export function RegisterForm({ onSubmit, busy }: RegisterFormProps) {
+export function RegisterForm({
+  onSubmit,
+  busy,
+  text,
+}: RegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [showPasswordConfirmation, setShowPasswordConfirmation] =
     useState(false);
 
   return (
     <form onSubmit={onSubmit} className="space-y-3">
-      <FormField id="name" label="名前">
+      <FormField id="name" label="{text.name}">
         <UserRound
           aria-hidden="true"
           className="pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-[#8193a5]"
@@ -29,12 +45,12 @@ export function RegisterForm({ onSubmit, busy }: RegisterFormProps) {
           autoComplete="name"
           maxLength={100}
           required
-          placeholder="名前を入力"
+          placeholder={text.namePlaceholder}
           className={inputClassName}
         />
       </FormField>
 
-      <FormField id="email" label="メールアドレス">
+      <FormField id="email" label="{text.email}">
         <Mail
           aria-hidden="true"
           className="pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-[#8193a5]"
@@ -46,12 +62,12 @@ export function RegisterForm({ onSubmit, busy }: RegisterFormProps) {
           autoComplete="email"
           inputMode="email"
           required
-          placeholder="メールアドレスを入力"
+          placeholder={text.emailPlaceholder}
           className={inputClassName}
         />
       </FormField>
 
-      <FormField id="password" label="パスワード">
+      <FormField id="password" label="{text.password}">
         <LockKeyhole
           aria-hidden="true"
           className="pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-[#8193a5]"
@@ -63,7 +79,7 @@ export function RegisterForm({ onSubmit, busy }: RegisterFormProps) {
           autoComplete="new-password"
           minLength={6}
           required
-          placeholder="6文字以上"
+          placeholder={text.passwordPlaceholder}
           className={passwordInputClassName}
         />
         <PasswordVisibilityButton
@@ -72,7 +88,7 @@ export function RegisterForm({ onSubmit, busy }: RegisterFormProps) {
         />
       </FormField>
 
-      <FormField id="passwordConfirmation" label="パスワード確認">
+      <FormField id="passwordConfirmation" label="{text.passwordConfirm}">
         <LockKeyhole
           aria-hidden="true"
           className="pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-[#8193a5]"
@@ -84,7 +100,7 @@ export function RegisterForm({ onSubmit, busy }: RegisterFormProps) {
           autoComplete="new-password"
           minLength={6}
           required
-          placeholder="パスワードをもう一度入力"
+          placeholder={text.passwordConfirmPlaceholder}
           className={passwordInputClassName}
         />
         <PasswordVisibilityButton
@@ -100,7 +116,7 @@ export function RegisterForm({ onSubmit, busy }: RegisterFormProps) {
         disabled={busy}
         className="mt-1 h-12 w-full rounded-full bg-gradient-to-b from-[#ffdf5d] to-[#f6b92e] text-base font-extrabold tracking-wide text-[#493815] shadow-[0_5px_12px_rgba(187,133,26,0.28),inset_0_1px_0_rgba(255,255,255,0.75)] transition hover:brightness-105 hover:shadow-[0_7px_16px_rgba(187,133,26,0.34)] active:translate-y-px disabled:opacity-70"
       >
-        {busy ? "登録中..." : "アカウントを作成"}
+        {busy ? text.creatingAccount : text.createAccount}
       </Button>
     </form>
   );

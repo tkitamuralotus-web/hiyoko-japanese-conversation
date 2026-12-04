@@ -9,12 +9,14 @@ import {
   query,
   runTransaction,
   serverTimestamp,
+  where,
   type DocumentData,
   type QuerySnapshot,
 } from "firebase/firestore";
 import { getFirebaseFirestore } from "@/lib/firebase";
 
 const SCORE_WINDOW_SIZE = 20;
+export type HiyokoLevel = 1 | 2;
 
 export type LearningProgress = {
   currentLevel: number;
@@ -192,6 +194,7 @@ function toPublicProgress(
 
 async function getInitialProgress(
   uid: string,
+  level: HiyokoLevel,
 ): Promise<StoredLearningProgress> {
   const firestore = getFirebaseFirestore();
   const conversationScores = collection(
@@ -206,28 +209,39 @@ async function getInitialProgress(
     uid,
     "shadowingScores",
   );
+  const conversationScoresForLevel = query(
+  conversationScores,
+  where("level", "==", level),
+);
+
+const shadowingScoresForLevel = query(
+  shadowingScores,
+  where("level", "==", level),
+);
   const [
     conversationCount,
     shadowingCount,
     recentConversationScores,
     recentShadowingScores,
   ] = await Promise.all([
-    getCountFromServer(conversationScores),
-    getCountFromServer(shadowingScores),
+    getCountFromServer(conversationScoresForLevel),
+getCountFromServer(shadowingScoresForLevel),
     getDocs(
-      query(
-        conversationScores,
-        orderBy("createdAt", "desc"),
-        limit(SCORE_WINDOW_SIZE),
-      ),
-    ),
+  query(
+    conversationScores,
+    where("level", "==", level),
+    orderBy("createdAt", "desc"),
+    limit(SCORE_WINDOW_SIZE),
+  ),
+),
     getDocs(
-      query(
-        shadowingScores,
-        orderBy("createdAt", "desc"),
-        limit(SCORE_WINDOW_SIZE),
-      ),
-    ),
+  query(
+    shadowingScores,
+    where("level", "==", level),
+    orderBy("createdAt", "desc"),
+    limit(SCORE_WINDOW_SIZE),
+  ),
+),
   ]);
   const conversationWindow = getScoreWindow(recentConversationScores);
   const shadowingWindow = getScoreWindow(recentShadowingScores);
@@ -251,8 +265,17 @@ async function getInitialProgress(
   };
 }
 
-function getProgressReference(uid: string) {
-  return doc(getFirebaseFirestore(), "users", uid, "progress", "summary");
+function getProgressReference(
+  uid: string,
+  level: HiyokoLevel,
+) {
+  return doc(
+    getFirebaseFirestore(),
+    "users",
+    uid,
+    "progress",
+    `level-${level}`,
+  );
 }
 
 function migrateProgress(
@@ -273,15 +296,20 @@ function migrateProgress(
 
 export async function getLearningProgress(
   uid: string,
+  level: HiyokoLevel = 1,
 ): Promise<LearningProgress> {
-  const progressReference = getProgressReference(uid);
+  const progressReference =
+  getProgressReference(uid, level);
   const currentSnapshot = await getDoc(progressReference);
   const currentProgress = currentSnapshot.exists()
     ? parseStoredProgress(currentSnapshot.data())
     : null;
   if (currentProgress) return toPublicProgress(currentProgress);
 
-  const initial = await getInitialProgress(uid);
+  const initial = await getInitialProgress(
+  uid,
+  level,
+);
   return runTransaction(getFirebaseFirestore(), async (transaction) => {
     const snapshot = await transaction.get(progressReference);
     if (!snapshot.exists()) {
@@ -358,12 +386,20 @@ function addScoreToProgress(
 
 async function saveScoreAndUpdateProgress(
   uid: string,
-  scoreCollection: "conversationScores" | "shadowingScores",
+  scoreCollection:
+    | "conversationScores"
+    | "shadowingScores",
   scoreId: string,
-  category: "conversation" | "shadowing",
-  scoreFields: Record<string, number>,
+  category:
+    | "conversation"
+    | "shadowing",
+  level: HiyokoLevel,
+  scoreFields: {
+    totalScore: number;
+    [key: string]: unknown;
+  },
 ): Promise<ProgressUpdate> {
-  await getLearningProgress(uid);
+  await getLearningProgress(uid, level);
 
   const firestore = getFirebaseFirestore();
   const scoreReference = doc(
@@ -373,7 +409,8 @@ async function saveScoreAndUpdateProgress(
     scoreCollection,
     scoreId,
   );
-  const progressReference = getProgressReference(uid);
+  const progressReference =
+  getProgressReference(uid, level);
 
   return runTransaction(firestore, async (transaction) => {
     const [scoreSnapshot, progressSnapshot] = await Promise.all([
@@ -416,13 +453,23 @@ export function recordConversationScore(
   uid: string,
   conversationId: string,
   score: ConversationScoreRecord,
+  messages: Array<{
+    role: string;
+    text: string;
+  }>,
+  level: HiyokoLevel,
 ): Promise<ProgressUpdate> {
   return saveScoreAndUpdateProgress(
     uid,
     "conversationScores",
     conversationId,
     "conversation",
-    score,
+    level,
+    {
+      ...score,
+      messages,
+      level,
+    },
   );
 }
 
@@ -430,12 +477,17 @@ export function recordShadowingScore(
   uid: string,
   attemptId: string,
   totalScore: number,
+  level: HiyokoLevel,
 ): Promise<ProgressUpdate> {
   return saveScoreAndUpdateProgress(
     uid,
     "shadowingScores",
     attemptId,
     "shadowing",
-    { totalScore },
+    level,
+    {
+      totalScore,
+      level,
+    },
   );
 }
