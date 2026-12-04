@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ChatRoom } from "@/components/chat/chat-room";
 
 export const metadata: Metadata = {
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function ChatPage() {
-  return <ChatRoom />;
+  return (
+    <Suspense fallback={<div>読み込み中...</div>}>
+      <ChatRoom />
+    </Suspense>
+  );
 }
