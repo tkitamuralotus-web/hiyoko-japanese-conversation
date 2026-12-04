@@ -9,13 +9,12 @@ import {
   stopGeminiTts,
 } from "@/lib/play-gemini-tts";
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   History,
   Mic,
   MicOff,
-  Send,
   Square,
   Volume2,
   X,
@@ -35,7 +34,6 @@ import {
 } from "firebase/firestore";
 import { HiyokoTeacher } from "@/components/worlds/hiyoko-teacher";
 import { MamaTeacher } from "@/components/worlds/mama-teacher";
-import { Input } from "@/components/ui/input";
 import shadowingData from "@/data/generated/shadowing.json";
 import level2ShadowingData from "@/data/level2/shadowing.json";
 import { getFirebaseAuth, getFirebaseFirestore } from "@/lib/firebase";
@@ -262,7 +260,6 @@ const level: 1 | 2 =
   const [mode, setMode] = useState<ChatMode>("conversation");
   const [messages, setMessages] = useState(initialChatHistory);
   const [completedTurns, setCompletedTurns] = useState(0);
-  const [draftMessage, setDraftMessage] = useState("");
   const selectedShadowingData =
   level === 2
     ? level2ShadowingData
@@ -964,7 +961,6 @@ if (shouldStartNewConversation) {
     setMode("conversation");
     modeRef.current = "conversation";
     nextMessageId.current = 1;
-    setDraftMessage("");
     setConversationScore(null);
     setIsConversationEnded(false);
     setIsScoreSaved(false);
@@ -1185,15 +1181,6 @@ if (canPersist && user) {
     }
   }
 
-  function handleMessageSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const message = draftMessage.trim();
-    if (!message || isThinking || isConversationEnded) return;
-
-    setDraftMessage("");
-    void sendChatMessage(message);
-  }
-
 function handleMicrophone() {
   if (isConversationEnded || isThinking) return;
 
@@ -1234,7 +1221,6 @@ function handleMicrophone() {
     }
 
     recognizedMessage = recognizedText.trim();
-    setDraftMessage(recognizedMessage);
   };
 
   instance.onerror = (event) => {
@@ -1261,7 +1247,6 @@ instance.onend = () => {
     return;
   }
 
-  setDraftMessage("");
   void sendChatMessage(message);
 };
 
@@ -1905,49 +1890,7 @@ mediaRecorder.start();
 }`}
           >
           
-          <form
-  onSubmit={handleMessageSubmit}
-  className="flex w-full items-end gap-2 sm:gap-3"
->
-  <Input
-    id="chat-message"
-    aria-label={
-  language === "vi"
-    ? "Tin nhắn"
-    : "メッセージ"
-}
-    value={draftMessage}
-    onChange={(event) =>
-      setDraftMessage(event.target.value)
-    }
-    maxLength={2000}
-    disabled={
-      isThinking ||
-      isSaving ||
-      isHistoryLoading ||
-      isConversationEnded ||
-      !persistenceReady.current
-    }
-    placeholder={uiText.inputPlaceholder}
-    className="h-12 min-w-0 flex-1 -translate-y-15 rounded-full border-[#e9d8c5] bg-[#fffaf1]/95 px-5 text-sm font-bold text-[#392b20] placeholder:text-[#8a7867] sm:text-base"
-  />
-
-  <button
-    type="submit"
-    aria-label={uiText.send}
-    disabled={
-      isThinking ||
-      isSaving ||
-      isHistoryLoading ||
-      isConversationEnded ||
-      !persistenceReady.current ||
-      draftMessage.trim().length === 0
-    }
-    className="inline-flex size-12 shrink-0 -translate-y-15 items-center justify-center rounded-full bg-[#416d54] text-white shadow-md transition hover:bg-[#315a43] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244d39]"
-  >
-    <Send aria-hidden="true" className="size-5" />
-  </button>
-
+          <div className="flex w-full justify-end">
   <div className="relative shrink-0 -translate-y-12">
     {(state === "listening" || errorMessage) && (
       <p
@@ -1955,19 +1898,17 @@ mediaRecorder.start();
         aria-live="polite"
         className="absolute bottom-full right-0 mb-3 w-max max-w-[320px] rounded-xl bg-black/70 px-4 py-2 text-center text-sm font-bold text-white shadow-lg"
       >
-        {errorMessage
-  ? errorMessage
-  : uiText.speak}
+        {errorMessage ? errorMessage : uiText.speak}
       </p>
     )}
 
     <button
       type="button"
       aria-label={
-  state === "listening"
-    ? uiText.stopListening
-    : uiText.startSpeaking
-}
+        state === "listening"
+          ? uiText.stopListening
+          : uiText.startSpeaking
+      }
       aria-pressed={state === "listening"}
       onClick={handleMicrophone}
       disabled={
@@ -2002,7 +1943,7 @@ mediaRecorder.start();
       </span>
     </button>
   </div>
-</form>
+</div>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {isConversationEnded ? (
               <>
